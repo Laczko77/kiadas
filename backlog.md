@@ -104,7 +104,7 @@ Ez a dokumentum a [PRD.md](./PRD.md) alapján készült fejlesztési terv és fe
 
 ### EPIC-3: Jogosultságok és Tranzakció CRUD
 
-- [ ] **BL-07: Jogosultságkezelés (Policies & Scoping)** (`P0` · `Fázis 1`)
+- [x] **BL-07: Jogosultságkezelés (Policies & Scoping)** (`P0` · `Fázis 1`)
   * **Előfeltétel:** `BL-05`
   * **Feladat:**
     * Laravel Policy-k létrehozása `Transaction`, `Budget`, `RecurringTransaction` (és opcionálisan `Category`) modellekre.
@@ -112,7 +112,7 @@ Ez a dokumentum a [PRD.md](./PRD.md) alapján készült fejlesztési terv és fe
   * **Elfogadási kritérium:**
     * Policy teszt vagy feature teszt igazolja, hogy User A nem fér hozzá és nem módosíthatja User B tranzakcióit, kereteit vagy ismétlődő tételeit.
 
-- [ ] **BL-08: Tranzakciók lista oldal szűrőkkel és lapozással** (`P1` · `Fázis 1`)
+- [x] **BL-08: Tranzakciók lista oldal szűrőkkel és lapozással** (`P1` · `Fázis 1`)
   * **Előfeltétel:** `BL-02`, `BL-07`
   * **Feladat:**
     * Tranzakciók táblázatos megjelenítése (dátum, kategória színes jelvénnyel, típus, összeg formázva, megjegyzés, műveletek).
@@ -122,7 +122,7 @@ Ez a dokumentum a [PRD.md](./PRD.md) alapján készült fejlesztési terv és fe
   * **Elfogadási kritérium:**
     * A szűrők kombinálva is pontos eredményt adnak, a lapozás megőrzi az aktív szűrőket.
 
-- [ ] **BL-09: Tranzakció létrehozása, szerkesztése és törlése** (`P1` · `Fázis 1`)
+- [x] **BL-09: Tranzakció létrehozása, szerkesztése és törlése** (`P1` · `Fázis 1`)
   * **Előfeltétel:** `BL-03`, `BL-08`
   * **Feladat:**
     * Gyors felviteli modal vagy űrlap, illetve szerkesztési és törlési művelet.
@@ -134,7 +134,7 @@ Ez a dokumentum a [PRD.md](./PRD.md) alapján készült fejlesztési terv és fe
   * **Elfogadási kritérium:**
     * Új tranzakció felvitele, meglévő módosítása és törlése működik, hibás bemenetre érthető magyar hibaüzenet jelenik meg.
 
-- [ ] **BL-10: Saját kategóriák kezelése (Opcionális kiegészítés)** (`P2` · `Fázis 1`)
+- [x] **BL-10: Saját kategóriák kezelése (Opcionális kiegészítés)** (`P2` · `Fázis 1`)
   * **Előfeltétel:** `BL-05`, `BL-07`
   * **Feladat:**
     * Felhasználói saját kategóriák felvétele/szerkesztése/törlése (név, típus, hex színkód).
