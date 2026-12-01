@@ -1,27 +1,444 @@
+import CategoryManagerModal from '@/Components/CategoryManagerModal';
+import Modal from '@/Components/Modal';
+import Pagination from '@/Components/Pagination';
+import TransactionModal from '@/Components/TransactionModal';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
-import { Head } from '@inertiajs/react';
+import { Head, router } from '@inertiajs/react';
+import { useState } from 'react';
 
-export default function TransactionsIndex() {
+export default function TransactionsIndex({
+    transactions,
+    categories,
+    filters,
+}) {
+    const [filterForm, setFilterForm] = useState({
+        date_from: filters.date_from ?? '',
+        date_to: filters.date_to ?? '',
+        type: filters.type ?? '',
+        category_id: filters.category_id ? String(filters.category_id) : '',
+    });
+
+    const [txModalOpen, setTxModalOpen] = useState(false);
+    const [editingTransaction, setEditingTransaction] = useState(null);
+    const [categoryModalOpen, setCategoryModalOpen] = useState(false);
+    const [deletingTransaction, setDeletingTransaction] = useState(null);
+
+    const hasActiveFilters =
+        filterForm.date_from !== '' ||
+        filterForm.date_to !== '' ||
+        filterForm.type !== '' ||
+        filterForm.category_id !== '';
+
+    const applyFilters = (event) => {
+        event.preventDefault();
+
+        const query = Object.fromEntries(
+            Object.entries(filterForm).filter(([, value]) => value !== ''),
+        );
+
+        router.get('/transactions', query, {
+            preserveState: true,
+            preserveScroll: true,
+        });
+    };
+
+    const resetFilters = () => {
+        const cleared = {
+            date_from: '',
+            date_to: '',
+            type: '',
+            category_id: '',
+        };
+        setFilterForm(cleared);
+        router.get('/transactions', {}, { preserveState: true });
+    };
+
+    const openCreateModal = () => {
+        setEditingTransaction(null);
+        setTxModalOpen(true);
+    };
+
+    const openEditModal = (transaction) => {
+        setEditingTransaction(transaction);
+        setTxModalOpen(true);
+    };
+
+    const confirmDelete = () => {
+        if (!deletingTransaction) {
+            return;
+        }
+
+        router.delete(`/transactions/${deletingTransaction.id}`, {
+            preserveScroll: true,
+            onSuccess: () => setDeletingTransaction(null),
+        });
+    };
+
     return (
         <AuthenticatedLayout
             header={
-                <div>
-                    <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-                        Tranzakciók
-                    </h1>
-                    <p className="mt-1 text-sm text-slate-600">
-                        Bevételek és kiadások rögzítése, szűrése és CSV import/export.
-                    </p>
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                    <div>
+                        <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+                            Tranzakciók
+                        </h1>
+                        <p className="mt-1 text-sm text-slate-600">
+                            Bevételek és kiadások rögzítése, szűrése és kategóriák kezelése.
+                        </p>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2.5">
+                        <button
+                            type="button"
+                            disabled
+                            title="Hamarosan elérhető (EPIC-8)"
+                            className="cursor-not-allowed rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm font-medium text-slate-400"
+                        >
+                            CSV Import
+                        </button>
+                        <button
+                            type="button"
+                            disabled
+                            title="Hamarosan elérhető (EPIC-8)"
+                            className="cursor-not-allowed rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm font-medium text-slate-400"
+                        >
+                            CSV Export
+                        </button>
+                        <button
+                            type="button"
+                            onClick={() => setCategoryModalOpen(true)}
+                            className="cursor-pointer rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+                        >
+                            Saját kategóriák
+                        </button>
+                        <button
+                            type="button"
+                            onClick={openCreateModal}
+                            className="cursor-pointer rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-xs transition hover:bg-emerald-700"
+                        >
+                            + Új tranzakció
+                        </button>
+                    </div>
                 </div>
             }
         >
             <Head title="Tranzakciók" />
 
-            <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm">
-                <p className="text-sm text-slate-600">
-                    A tranzakciók táblázata, szűrői és a CSV műveletek a következő feladatokban készülnek el.
-                </p>
+            <div className="space-y-6">
+                <form
+                    onSubmit={applyFilters}
+                    className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm"
+                >
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+                        <div>
+                            <label
+                                htmlFor="filter-date-from"
+                                className="block text-xs font-medium text-slate-600"
+                            >
+                                Kezdő dátum
+                            </label>
+                            <input
+                                id="filter-date-from"
+                                type="date"
+                                value={filterForm.date_from}
+                                onChange={(e) =>
+                                    setFilterForm((prev) => ({
+                                        ...prev,
+                                        date_from: e.target.value,
+                                    }))
+                                }
+                                className="mt-1 block w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 focus:outline-none"
+                            />
+                        </div>
+
+                        <div>
+                            <label
+                                htmlFor="filter-date-to"
+                                className="block text-xs font-medium text-slate-600"
+                            >
+                                Záró dátum
+                            </label>
+                            <input
+                                id="filter-date-to"
+                                type="date"
+                                value={filterForm.date_to}
+                                onChange={(e) =>
+                                    setFilterForm((prev) => ({
+                                        ...prev,
+                                        date_to: e.target.value,
+                                    }))
+                                }
+                                className="mt-1 block w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 focus:outline-none"
+                            />
+                        </div>
+
+                        <div>
+                            <label
+                                htmlFor="filter-type"
+                                className="block text-xs font-medium text-slate-600"
+                            >
+                                Típus
+                            </label>
+                            <select
+                                id="filter-type"
+                                value={filterForm.type}
+                                onChange={(e) =>
+                                    setFilterForm((prev) => ({
+                                        ...prev,
+                                        type: e.target.value,
+                                    }))
+                                }
+                                className="mt-1 block w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 focus:outline-none"
+                            >
+                                <option value="">Összes típus</option>
+                                <option value="expense">Kiadás</option>
+                                <option value="income">Bevétel</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label
+                                htmlFor="filter-category"
+                                className="block text-xs font-medium text-slate-600"
+                            >
+                                Kategória
+                            </label>
+                            <select
+                                id="filter-category"
+                                value={filterForm.category_id}
+                                onChange={(e) =>
+                                    setFilterForm((prev) => ({
+                                        ...prev,
+                                        category_id: e.target.value,
+                                    }))
+                                }
+                                className="mt-1 block w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 focus:outline-none"
+                            >
+                                <option value="">Összes kategória</option>
+                                {categories.map((category) => (
+                                    <option key={category.id} value={category.id}>
+                                        {category.name} (
+                                        {category.type === 'income'
+                                            ? 'Bevétel'
+                                            : 'Kiadás'}
+                                        )
+                                    </option>
+                                ))}
+                            </select>
+                        </div>
+
+                        <div className="flex items-end gap-2">
+                            <button
+                                type="submit"
+                                className="flex-1 cursor-pointer rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-800"
+                            >
+                                Szűrés
+                            </button>
+                            {hasActiveFilters && (
+                                <button
+                                    type="button"
+                                    onClick={resetFilters}
+                                    className="cursor-pointer rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                                >
+                                    Törlés
+                                </button>
+                            )}
+                        </div>
+                    </div>
+                </form>
+
+                <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
+                    <div className="flex items-center justify-between border-b border-slate-200 px-6 py-3.5">
+                        <span className="text-sm font-semibold text-slate-800">
+                            Tételek listája
+                        </span>
+                        <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600">
+                            Összesen {transactions.total} tétel
+                        </span>
+                    </div>
+
+                    {transactions.data.length === 0 ? (
+                        <div className="px-6 py-12 text-center">
+                            <p className="text-sm font-medium text-slate-700">
+                                Nincs a feltételeknek megfelelő tranzakció.
+                            </p>
+                            <p className="mt-1 text-xs text-slate-500">
+                                Próbáld meg módosítani a szűrőket, vagy vegyél fel egy új tételt.
+                            </p>
+                        </div>
+                    ) : (
+                        <div className="overflow-x-auto">
+                            <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
+                                <thead className="bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-500">
+                                    <tr>
+                                        <th className="px-6 py-3">Dátum</th>
+                                        <th className="px-6 py-3">Kategória</th>
+                                        <th className="px-6 py-3">Típus</th>
+                                        <th className="px-6 py-3">Megjegyzés</th>
+                                        <th className="px-6 py-3 text-right">
+                                            Összeg
+                                        </th>
+                                        <th className="px-6 py-3 text-right">
+                                            Műveletek
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody className="divide-y divide-slate-200 bg-white">
+                                    {transactions.data.map((transaction) => (
+                                        <tr
+                                            key={transaction.id}
+                                            className="transition hover:bg-slate-50/80"
+                                        >
+                                            <td className="whitespace-nowrap px-6 py-3.5 font-medium text-slate-700">
+                                                {transaction.date}
+                                            </td>
+                                            <td className="whitespace-nowrap px-6 py-3.5">
+                                                {transaction.category ? (
+                                                    <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-800">
+                                                        <span
+                                                            className="h-2.5 w-2.5 rounded-full"
+                                                            style={{
+                                                                backgroundColor:
+                                                                    transaction
+                                                                        .category
+                                                                        .color,
+                                                            }}
+                                                        />
+                                                        {
+                                                            transaction.category
+                                                                .name
+                                                        }
+                                                    </span>
+                                                ) : (
+                                                    <span className="text-slate-400">
+                                                        —
+                                                    </span>
+                                                )}
+                                            </td>
+                                            <td className="whitespace-nowrap px-6 py-3.5">
+                                                <span
+                                                    className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                                                        transaction.type ===
+                                                        'income'
+                                                            ? 'bg-emerald-50 text-emerald-700'
+                                                            : 'bg-rose-50 text-rose-700'
+                                                    }`}
+                                                >
+                                                    {transaction.type_label}
+                                                </span>
+                                            </td>
+                                            <td className="max-w-xs truncate px-6 py-3.5 text-slate-600">
+                                                {transaction.description ?? (
+                                                    <span className="text-slate-400">
+                                                        —
+                                                    </span>
+                                                )}
+                                            </td>
+                                            <td
+                                                className={`whitespace-nowrap px-6 py-3.5 text-right font-semibold tabular-nums ${
+                                                    transaction.type ===
+                                                    'income'
+                                                        ? 'text-emerald-700'
+                                                        : 'text-rose-700'
+                                                }`}
+                                            >
+                                                {transaction.type === 'income'
+                                                    ? '+'
+                                                    : '-'}{' '}
+                                                {transaction.amount_formatted}
+                                            </td>
+                                            <td className="whitespace-nowrap px-6 py-3.5 text-right">
+                                                <div className="inline-flex items-center gap-3">
+                                                    <button
+                                                        type="button"
+                                                        onClick={() =>
+                                                            openEditModal(
+                                                                transaction,
+                                                            )
+                                                        }
+                                                        className="cursor-pointer text-xs font-semibold text-slate-600 hover:text-slate-900"
+                                                    >
+                                                        Szerkesztés
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() =>
+                                                            setDeletingTransaction(
+                                                                transaction,
+                                                            )
+                                                        }
+                                                        className="cursor-pointer text-xs font-semibold text-rose-600 hover:text-rose-800"
+                                                    >
+                                                        Törlés
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
+                    )}
+
+                    <Pagination paginator={transactions} />
+                </div>
             </div>
+
+            <TransactionModal
+                isOpen={txModalOpen}
+                onClose={() => setTxModalOpen(false)}
+                categories={categories}
+                transaction={editingTransaction}
+            />
+
+            <CategoryManagerModal
+                isOpen={categoryModalOpen}
+                onClose={() => setCategoryModalOpen(false)}
+                categories={categories}
+            />
+
+            <Modal
+                isOpen={deletingTransaction !== null}
+                onClose={() => setDeletingTransaction(null)}
+                title="Tranzakció törlése"
+                maxWidth="max-w-md"
+            >
+                {deletingTransaction && (
+                    <div className="space-y-4">
+                        <p className="text-sm text-slate-600">
+                            Biztosan törölni szeretnéd ezt a tételt?
+                        </p>
+                        <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-sm">
+                            <div className="font-semibold text-slate-900">
+                                {deletingTransaction.category?.name} —{' '}
+                                {deletingTransaction.amount_formatted}
+                            </div>
+                            <div className="mt-1 text-xs text-slate-500">
+                                {deletingTransaction.date}
+                                {deletingTransaction.description
+                                    ? ` · ${deletingTransaction.description}`
+                                    : ''}
+                            </div>
+                        </div>
+                        <div className="flex justify-end gap-3 pt-2">
+                            <button
+                                type="button"
+                                onClick={() => setDeletingTransaction(null)}
+                                className="cursor-pointer rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                            >
+                                Mégse
+                            </button>
+                            <button
+                                type="button"
+                                onClick={confirmDelete}
+                                className="cursor-pointer rounded-xl bg-rose-600 px-4 py-2 text-sm font-semibold text-white hover:bg-rose-700"
+                            >
+                                Törlés
+                            </button>
+                        </div>
+                    </div>
+                )}
+            </Modal>
         </AuthenticatedLayout>
     );
 }
