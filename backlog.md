@@ -65,7 +65,7 @@ Ez a dokumentum a [PRD.md](./PRD.md) alapján készült fejlesztési terv és fe
 
 ### EPIC-2: Adatbázis séma, Modellek és Seed adatok
 
-- [ ] **BL-04: Adatbázis migrációk létrehozása** (`P0` · `Fázis 1`)
+- [x] **BL-04: Adatbázis migrációk létrehozása** (`P0` · `Fázis 1`)
   * **Előfeltétel:** `BL-01`
   * **Feladat:** A PRD 3. fejezete alapján a 4 új tábla migrációjának megírása (a `users` mellé):
     1. `categories`: `id`, `user_id` (`nullable`, FK -> `users`), `name` (`VARCHAR(100)`), `type` (`income` | `expense`), `color` (`VARCHAR(7)`), `timestamps`.
@@ -77,7 +77,7 @@ Ez a dokumentum a [PRD.md](./PRD.md) alapján készült fejlesztési terv és fe
     * `php artisan migrate:fresh` hiba nélkül lefut MySQL 8-on és SQLite-on is.
     * Az `idx_transactions_user_date` index és a `budgets` unique constraint jelen van a sémában.
 
-- [ ] **BL-05: Eloquent modellek, kapcsolatok és castok** (`P0` · `Fázis 1`)
+- [x] **BL-05: Eloquent modellek, kapcsolatok és castok** (`P0` · `Fázis 1`)
   * **Előfeltétel:** `BL-04`
   * **Feladat:**
     * `Category`, `Transaction`, `Budget`, `RecurringTransaction` modellek létrehozása.
@@ -87,7 +87,7 @@ Ez a dokumentum a [PRD.md](./PRD.md) alapján készült fejlesztési terv és fe
   * **Elfogadási kritérium:**
     * Minden modell kapcsolat és cast tisztán használható, a `fillable` mezők definiáltak.
 
-- [ ] **BL-06: `DatabaseSeeder` demo adatokkal** (`P1` · `Fázis 1`)
+- [x] **BL-06: `DatabaseSeeder` demo adatokkal** (`P1` · `Fázis 1`)
   * **Előfeltétel:** `BL-05`
   * **Feladat:**
     * Demo felhasználó létrehozása: `demo@expenses.test` / `password`.
