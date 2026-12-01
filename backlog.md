@@ -147,7 +147,7 @@ Ez a dokumentum a [PRD.md](./PRD.md) alapján készült fejlesztési terv és fe
 
 ### EPIC-4: SQL Aggregáló lekérdezések és Fázis 1 Tesztek
 
-- [ ] **BL-11: Havi KPI és kategória szerinti SQL aggregáló service** (`P0` · `Fázis 1`)
+- [x] **BL-11: Havi KPI és kategória szerinti SQL aggregáló service** (`P0` · `Fázis 1`)
   * **Előfeltétel:** `BL-05`
   * **Feladat:**
     * Dedikált query/service osztály (pl. `App\Services\ExpenseAnalyticsService`) létrehozása.
@@ -157,7 +157,7 @@ Ez a dokumentum a [PRD.md](./PRD.md) alapján készült fejlesztési terv és fe
   * **Elfogadási kritérium:**
     * Az aggregáció közvetlenül az adatbázisban történik (`SUM`, `GROUP BY`), PHP-ban nincs teljes tábla-bejárásos összegzés.
 
-- [ ] **BL-12: Éves (12 hónapos) bevétel vs. kiadás trend lekérdezés** (`P0` · `Fázis 1`)
+- [x] **BL-12: Éves (12 hónapos) bevétel vs. kiadás trend lekérdezés** (`P0` · `Fázis 1`)
   * **Előfeltétel:** `BL-11`
   * **Feladat:**
     * Az elmúlt 12 hónap havi bontású bevétel és kiadás összesítése a kiválasztott végdátumhoz/hónaphoz viszonyítva (`BETWEEN` tartomány-szűréssel).
@@ -166,7 +166,7 @@ Ez a dokumentum a [PRD.md](./PRD.md) alapján készült fejlesztési terv és fe
   * **Elfogadási kritérium:**
     * A lekérdezés MySQL 8-on és SQLite `:memory:`-ban is azonos szerkezetű, 12 hónapos adatsort ad vissza.
 
-- [ ] **BL-13: Aggregációs és Jogosultsági tesztek (Kritikus)** (`P0` · `Fázis 1`)
+- [x] **BL-13: Aggregációs és Jogosultsági tesztek (Kritikus)** (`P0` · `Fázis 1`)
   * **Előfeltétel:** `BL-07`, `BL-11`, `BL-12`
   * **Feladat:**
     * Teszt a havi kategória `SUM` pontosságára (egész számú fillér tárolás, kerekítési hiba nélküli összeadás).
