@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Casts\DateOnly;
 use App\Enums\TransactionType;
 use App\Support\Money;
 use Carbon\CarbonInterface;
@@ -39,7 +40,7 @@ class RecurringTransaction extends Model
             'type' => TransactionType::class,
             'amount_minor' => 'integer',
             'day_of_month' => 'integer',
-            'last_run_at' => 'date',
+            'last_run_at' => DateOnly::class,
             'is_active' => 'boolean',
         ];
     }

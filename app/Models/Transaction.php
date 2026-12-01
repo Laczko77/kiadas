@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Casts\DateOnly;
 use App\Enums\TransactionType;
 use App\Support\Money;
 use Carbon\CarbonInterface;
@@ -36,7 +37,7 @@ class Transaction extends Model
         return [
             'type' => TransactionType::class,
             'amount_minor' => 'integer',
-            'date' => 'date',
+            'date' => DateOnly::class,
         ];
     }
 
