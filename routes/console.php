@@ -1,3 +1,5 @@
 <?php
 
-// Scheduler parancsok (BL-19: expenses:process-recurring) itt kerülnek regisztrálásra.
+use Illuminate\Support\Facades\Schedule;
+
+Schedule::command('expenses:process-recurring')->daily();
