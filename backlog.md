@@ -270,7 +270,7 @@ Ez a dokumentum a [PRD.md](./PRD.md) alapján készült fejlesztési terv és fe
 
 ### EPIC-8: CSV Export és Import
 
-- [ ] **BL-22: CSV Export (Streamed Download)** (`P1` · `Fázis 2`)
+- [x] **BL-22: CSV Export (Streamed Download)** (`P1` · `Fázis 2`)
   * **Előfeltétel:** `BL-08`
   * **Feladat:**
     * `response()->streamDownload()` alapú CSV export implementálása a Tranzakciók oldalon aktív szűrők (dátumtartomány, kategória, típus) alapján.
@@ -279,7 +279,7 @@ Ez a dokumentum a [PRD.md](./PRD.md) alapján készült fejlesztési terv és fe
   * **Elfogadási kritérium:**
     * A "CSV Export" gomb letölt egy érvényes `.csv` fájlt, amely csak a felhasználó szűrt tételeit tartalmazza.
 
-- [ ] **BL-23: CSV Import (Soronkénti validáció + DB tranzakció)** (`P1` · `Fázis 2`)
+- [x] **BL-23: CSV Import (Soronkénti validáció + DB tranzakció)** (`P1` · `Fázis 2`)
   * **Előfeltétel:** `BL-08`, `BL-03`
   * **Feladat:**
     * `.csv` fájl feltöltése (MIME/méret validációval) és feldolgozása.
@@ -289,7 +289,7 @@ Ez a dokumentum a [PRD.md](./PRD.md) alapján készült fejlesztési terv és fe
   * **Elfogadási kritérium:**
     * Érvényes CSV minden sora mentésre kerül; hibás sor esetén egyetlen félkész rekord sem marad az adatbázisban, és pontos visszajelzés jelenik meg.
 
-- [ ] **BL-24: CSV Export és Import tesztek** (`P0` · `Fázis 2`)
+- [x] **BL-24: CSV Export és Import tesztek** (`P0` · `Fázis 2`)
   * **Előfeltétel:** `BL-22`, `BL-23`
   * **Feladat:**
     * Export teszt: státuszkód (`200`), headerök, szűrő hatása és a sorok tartalmának ellenőrzése.
