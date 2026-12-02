@@ -17,7 +17,8 @@ Route::middleware('auth')->group(function () {
     Route::resource('categories', CategoryController::class)
         ->only(['store', 'update', 'destroy']);
 
-    Route::get('/budgets', [BudgetController::class, 'index'])->name('budgets.index');
+    Route::resource('budgets', BudgetController::class)
+        ->only(['index', 'store', 'update', 'destroy']);
 });
 
 require __DIR__.'/auth.php';

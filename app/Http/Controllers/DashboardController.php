@@ -4,9 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Enums\TransactionType;
 use App\Models\Transaction;
+use App\Services\BudgetStatusService;
 use App\Services\ExpenseAnalyticsService;
 use App\Support\Money;
-use Carbon\Carbon;
+use App\Support\MonthPeriod;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
@@ -14,33 +15,21 @@ use Inertia\Response;
 
 class DashboardController extends Controller
 {
-    /**
-     * @var array<int, string>
-     */
-    private const HUNGARIAN_MONTHS = [
-        1 => 'január',
-        2 => 'február',
-        3 => 'március',
-        4 => 'április',
-        5 => 'május',
-        6 => 'június',
-        7 => 'július',
-        8 => 'augusztus',
-        9 => 'szeptember',
-        10 => 'október',
-        11 => 'november',
-        12 => 'december',
-    ];
-
-    public function __invoke(Request $request, ExpenseAnalyticsService $analytics): Response
-    {
+    public function __invoke(
+        Request $request,
+        ExpenseAnalyticsService $analytics,
+        BudgetStatusService $budgetStatusService,
+    ): Response {
         $user = $request->user();
-        $month = $this->resolveMonth($request->query('month'));
+        $month = MonthPeriod::resolve($request->query('month'));
         [$monthStart, $monthEnd] = $analytics->resolveMonthRange($month);
+        $monthMeta = MonthPeriod::metadata($month);
 
         $summary = $analytics->monthlySummary($user, $month);
         $categoryBreakdown = $analytics->monthlyCategoryBreakdown($user, $month, TransactionType::Expense)->values()->all();
         $yearlyTrend = $analytics->yearlyTrend($user, $month)->values();
+        $budgets = $budgetStatusService->forUserAndMonth($user, $month);
+        $budgetSummary = $budgetStatusService->summarize($budgets);
 
         $previousEntry = $yearlyTrend->get(10);
         $previousIncomeMinor = (int) ($previousEntry['income_minor'] ?? 0);
@@ -89,23 +78,9 @@ class DashboardController extends Controller
             ])
             ->all();
 
-        $previousMonth = $monthStart->copy()->subMonthNoOverflow()->format('Y-m');
-        $nextMonth = $monthStart->copy()->addMonthNoOverflow()->format('Y-m');
-        $currentMonth = now()->format('Y-m');
-
         return Inertia::render('Dashboard/Index', [
             'selectedMonth' => $month,
-            'monthMeta' => [
-                'month' => $month,
-                'label' => $this->formatHungarianMonth($monthStart),
-                'previous_month' => $previousMonth,
-                'previous_label' => $this->formatHungarianMonth($monthStart->copy()->subMonthNoOverflow()),
-                'next_month' => $nextMonth,
-                'current_month' => $currentMonth,
-                'date_from' => $monthStart->toDateString(),
-                'date_to' => $monthEnd->toDateString(),
-                'is_current_month' => $month === $currentMonth,
-            ],
+            'monthMeta' => $monthMeta,
             'summary' => $summary,
             'comparison' => [
                 'previous_income_minor' => $previousIncomeMinor,
@@ -133,6 +108,8 @@ class DashboardController extends Controller
                 'expense_formatted' => Money::formatMinor($yearlyExpenseMinor),
                 'balance_formatted' => Money::formatMinor($yearlyBalanceMinor),
             ],
+            'budgets' => $budgets->all(),
+            'budgetSummary' => $budgetSummary,
             'recentTransactions' => $recentTransactions,
             'monthStats' => [
                 'transaction_count' => $incomeCount + $expenseCount,
@@ -140,22 +117,6 @@ class DashboardController extends Controller
                 'expense_count' => $expenseCount,
             ],
         ]);
-    }
-
-    private function resolveMonth(mixed $rawMonth): string
-    {
-        if (is_string($rawMonth) && preg_match('/^(19\d{2}|20\d{2}|2100)-(0[1-9]|1[0-2])$/', $rawMonth) === 1) {
-            return $rawMonth;
-        }
-
-        return now()->format('Y-m');
-    }
-
-    private function formatHungarianMonth(Carbon $date): string
-    {
-        $monthName = self::HUNGARIAN_MONTHS[$date->month] ?? $date->format('m');
-
-        return "{$date->year}. {$monthName}";
     }
 
     private function formatSignedDelta(int $deltaMinor): string
