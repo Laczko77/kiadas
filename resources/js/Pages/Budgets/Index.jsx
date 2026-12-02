@@ -1,5 +1,6 @@
 import BudgetModal from '@/Components/Budgets/BudgetModal';
 import { BudgetStatusCard } from '@/Components/Budgets/BudgetStatusCard';
+import RecurringTransactionsSection from '@/Components/Budgets/RecurringTransactionsSection';
 import MonthSelector from '@/Components/Dashboard/MonthSelector';
 import Modal from '@/Components/Modal';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
@@ -12,6 +13,8 @@ export default function BudgetsIndex({
     budgets,
     budgetSummary,
     expenseCategories,
+    categories,
+    recurringTransactions,
 }) {
     const [modalOpen, setModalOpen] = useState(false);
     const [editingBudget, setEditingBudget] = useState(null);
@@ -202,20 +205,10 @@ export default function BudgetsIndex({
                     )}
                 </section>
 
-                <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
-                    <div className="flex items-center justify-between gap-2">
-                        <div>
-                            <h2 className="text-base font-semibold tracking-tight text-slate-900">
-                                Ismétlődő tételek
-                            </h2>
-                            <p className="mt-1 text-xs text-slate-500">
-                                A havi fix bevételek és kiadások (pl. albérlet,
-                                előfizetések) kezelőfelülete a következő
-                                lépésben (EPIC-7) kerül ide.
-                            </p>
-                        </div>
-                    </div>
-                </section>
+                <RecurringTransactionsSection
+                    recurringTransactions={recurringTransactions}
+                    categories={categories}
+                />
             </div>
 
             <BudgetModal
