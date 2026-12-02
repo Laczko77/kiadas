@@ -19,6 +19,8 @@
     },
     "dependencies": {
         "@inertiajs/react": "^3.11.0",
+        "@neon/config": "^1.14.14",
+        "@neon/env": "^2.1.17",
         "chart.js": "^4.6.2",
         "react": "^19.3.1",
         "react-dom": "^19.3.1"

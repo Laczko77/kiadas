@@ -15,10 +15,11 @@ RUN npm run build
 FROM php:8.3-apache
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
+    libpq-dev \
     libzip-dev \
     unzip \
     git \
-    && docker-php-ext-install pdo_mysql zip \
+    && docker-php-ext-install pdo_mysql pdo_pgsql zip \
     && a2enmod rewrite \
     && rm -rf /var/lib/apt/lists/*
 
