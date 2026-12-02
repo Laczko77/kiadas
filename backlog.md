@@ -182,7 +182,7 @@ Ez a dokumentum a [PRD.md](./PRD.md) alapján készült fejlesztési terv és fe
 
 ### EPIC-5: Dashboard és Chart.js Vizualizáció
 
-- [ ] **BL-14: Dashboard felépítése (Hónap választó + 3 KPI kártya)** (`P1` · `Fázis 2`)
+- [x] **BL-14: Dashboard felépítése (Hónap választó + 3 KPI kártya)** (`P1` · `Fázis 2`)
   * **Előfeltétel:** `BL-11`
   * **Feladat:**
     * Dashboard nézet/komponens létrehozása.
@@ -191,7 +191,7 @@ Ez a dokumentum a [PRD.md](./PRD.md) alapján készült fejlesztési terv és fe
   * **Elfogadási kritérium:**
     * Hónapváltáskor a KPI kártyák, a költségkeret sávok és a grafikonok dinamikusan frissülnek.
 
-- [ ] **BL-15: Chart.js grafikonok integrálása (React + Vite)** (`P1` · `Fázis 2`)
+- [x] **BL-15: Chart.js grafikonok integrálása (React + Vite)** (`P1` · `Fázis 2`)
   * **Előfeltétel:** `BL-12`, `BL-14`
   * **Feladat:**
     * `chart.js` (és opcionálisan `react-chartjs-2` vagy saját `useRef`/`useEffect` React komponens) telepítése npm-ből és bekötése Vite-tal.
