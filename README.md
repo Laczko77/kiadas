@@ -135,20 +135,31 @@ Minden összesítő lekérdezés (`ExpenseAnalyticsService`, `BudgetStatusServic
 
 ---
 
-## Éles telepítés Vercelre (Serverless PHP + Vite)
+## Élő éles környezet (Vercel + Neon PostgreSQL)
 
-A projekt elő van készítve Vercel éles telepítéshez (`vercel.json`, `api/index.php`, `.vercelignore`, proxy/HTTPS kezelés, `/tmp` serverless storage és napi Vercel Cron):
+Az alkalmazás élesben fut Vercelen: **https://kiadaskoveto-two.vercel.app**
 
-1. **Külső adatbázis létrehozása:** Vercel serverless környezetben az SQLite nem perzisztens, ezért használj külső menedzselt PostgreSQL (pl. Neon, Supabase) vagy MySQL (pl. Aiven, TiDB Cloud, PlanetScale) adatbázist.
-2. **Vercel Project Environment Variables beállítása:**
-   - `APP_KEY`: generálj egyet lokálisan (`php artisan key:generate --show`)
-   - `APP_URL`: az éles domain (`https://te-alkalmazasod.vercel.app`)
-   - `DB_CONNECTION` (`pgsql` vagy `mysql`) és `DB_URL` (vagy `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`, valamint szükség esetén `DB_SSLMODE=require` vagy `MYSQL_ATTR_SSL_CA`)
-   - `CRON_SECRET`: erős véletlen token a napi ismétlődő tétel-feldolgozó Vercel Cron hitelesítéséhez (`/cron/process-recurring`)
-3. **Adatbázis migráció (és opcionális demo seed) futtatása** a távoli adatbázisra mutató `.env` mellett:
-   ```bash
-   php artisan migrate --force
-   # opcionálisan demo adatokhoz:
-   php artisan db:seed --force
-   ```
-4. **Deploy:** Csatlakoztasd a repót a Vercelhez (Root Directory: `.`), majd indítsd el a telepítést.
+- **Serverless futtatás:** Vercel (`vercel-php@0.7.4`, PHP 8.3) **Frankfurt (`fra1`)** régióban, a Vite 8 által generált JS/CSS assetek pedig immutable (`max-age=31536000`) CDN cache-ből töltődnek (`vercel.json`, `api/index.php`).
+- **Adatbázis:** Neon Serverless PostgreSQL (`aws-eu-central-1` Frankfurt) — a webes kérések poololt kapcsolaton (`DATABASE_URL`, PgBouncer kompatibilis `PDO::ATTR_EMULATE_PREPARES` beállítással), míg a migrációk direkt kapcsolaton (`DATABASE_URL_UNPOOLED` / `pgsql_direct`) futnak.
+- **Gyors oldalváltás & session:** Titkosított cookie-alapú session (`SESSION_DRIVER=cookie`) DB-körök nélkül, kombinálva Inertia hover-prefetch-sel és idle JS chunk előtöltéssel.
+- **Ismétlődő tételek ütemezése:** Napi Vercel Cron (`00:05 UTC`) hívja a `CRON_SECRET` Bearer tokennel védett `/cron/process-recurring` végpontot.
+
+Távoli migráció vagy kézi újratelepítés szükség esetén:
+
+```bash
+# Séma frissítése a direkt (nem poololt) Neon kapcsolaton
+php artisan migrate --database=pgsql_direct --force
+
+# Éles telepítés Vercel CLI-vel
+vercel --prod
+```
+
+---
+
+## Mit tanultam ebből a projektből (egyszerűen összefoglalva)
+
+1. **A szerver és az adatbázis legyen ugyanabban a régióban:** Az első Vercel telepítés után az oldalváltások kicsit „akadoztak”, mert a Vercel függvény az USA keleti partján (`iad1`) futott, miközben a Neon adatbázis Frankfurtban volt — így minden SQL lekérdezés átszelte az Atlanti-óceánt. Miután a Vercel régiót is Frankfurtba (`fra1`) tettem, drasztikusan csökkent a válaszidő.
+2. **A serverless környezet másképp működik, mint egy saját szerver:** Vercelen a fájlrendszer csak olvasható (csak a `/tmp` írható), ezért a Laravel gyorsítótárait és a Blade fordított nézeteit `/tmp` alá kell irányítani, a naplózást `stderr`-re kell állítani, és a fájl/SQLite helyett külső adatbázist + cookie sessiont érdemes használni.
+3. **Nem mindegy, milyen adatbázis-kapcsolatot használunk:** Serverless PHP-ban a normál kérésekhez a connection pooler (`-pooler`) a jó, hogy ne fogyjanak el a kapcsolatok, viszont adatbázis-migrációkhoz a közvetlen (direct) URL kell.
+4. **A felesleges lekérdezések összevonása sokat számít:** A Dashboardon és a CSV exportnál is könnyű észrevétlenül duplikált vagy soronkénti (`N+1`) SQL lekérdezéseket csinálni. Egy-egy `LEFT JOIN` vagy összevont `SUM + COUNT` lekérdezés látványosan gyorsítja az oldalt.
+5. **A gyorsaság fele jó UX-trükk:** Attól lesz igazán sima az oldalváltás, hogy az Inertia már akkor előtölti a következő oldalt, amikor az egér a menüpont fölé ér (`prefetch`), közben pedig minden adatmentés után automatikusan törli a régi cache-t, így sosem mutat elavult egyenleget.
