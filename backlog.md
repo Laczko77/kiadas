@@ -237,7 +237,7 @@ Ez a dokumentum a [PRD.md](./PRD.md) alapján készült fejlesztési terv és fe
 
 ### EPIC-7: Ismétlődő tételek és Laravel Scheduler
 
-- [ ] **BL-19: `expenses:process-recurring` Artisan parancs és Scheduler** (`P0` · `Fázis 2`)
+- [x] **BL-19: `expenses:process-recurring` Artisan parancs és Scheduler** (`P0` · `Fázis 2`)
   * **Előfeltétel:** `BL-05`
   * **Feladat:**
     * `App\Console\Commands\ProcessRecurringTransactions` parancs létrehozása `expenses:process-recurring` aláírással.
@@ -247,7 +247,7 @@ Ez a dokumentum a [PRD.md](./PRD.md) alapján készült fejlesztési terv és fe
   * **Elfogadási kritérium:**
     * A parancs manuális futtatása létrehozza az esedékes tranzakciókat, és aznapi második futtatáskor nem hoz létre duplikátumot.
 
-- [ ] **BL-20: Ismétlődő tételek kezelő felület** (`P1` · `Fázis 2`)
+- [x] **BL-20: Ismétlődő tételek kezelő felület** (`P1` · `Fázis 2`)
   * **Előfeltétel:** `BL-17`
   * **Feladat:**
     * A **Költségkeretek & Ismétlődő tételek** oldalon az ismétlődő tételek listázása, létrehozása, szerkesztése, törlése és aktív/inaktív (`is_active`) állapotának kapcsolása.
@@ -255,7 +255,7 @@ Ez a dokumentum a [PRD.md](./PRD.md) alapján készült fejlesztési terv és fe
   * **Elfogadási kritérium:**
     * Fix havi tételek (pl. albérlet, előfizetés) felvehetők, szüneteltethetők és törölhetők.
 
-- [ ] **BL-21: Scheduler / Artisan parancs tesztek (Idempotencia)** (`P0` · `Fázis 2`)
+- [x] **BL-21: Scheduler / Artisan parancs tesztek (Idempotencia)** (`P0` · `Fázis 2`)
   * **Előfeltétel:** `BL-19`
   * **Feladat:**
     * `Carbon::setTestNow()` használatával tesztelés:
