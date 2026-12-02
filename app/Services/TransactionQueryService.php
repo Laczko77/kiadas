@@ -7,6 +7,8 @@ use App\Models\Transaction;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Query\Builder as QueryBuilder;
+use Illuminate\Support\Facades\DB;
 use Throwable;
 
 class TransactionQueryService
@@ -48,23 +50,55 @@ class TransactionQueryService
             ->forUser($user)
             ->with('category:id,user_id,name,type,color');
 
+        $this->applyFilters($query, $filters);
+
+        return $query->orderByDesc('date')->orderByDesc('id');
+    }
+
+    /**
+     * Single-query base builder for streaming CSV exports without N+1 relation loads.
+     *
+     * @param  array{date_from: ?string, date_to: ?string, category_id: ?int, type: ?string}  $filters
+     */
+    public function filteredExportQuery(User $user, array $filters): QueryBuilder
+    {
+        $query = DB::table('transactions')
+            ->leftJoin('categories', 'categories.id', '=', 'transactions.category_id')
+            ->select([
+                'transactions.date',
+                'transactions.type',
+                'transactions.amount_minor',
+                'transactions.description',
+                'categories.name as category_name',
+            ])
+            ->where('transactions.user_id', $user->id);
+
+        $this->applyFilters($query, $filters, 'transactions.');
+
+        return $query->orderByDesc('transactions.date')->orderByDesc('transactions.id');
+    }
+
+    /**
+     * @param  Builder<Transaction>|QueryBuilder  $query
+     * @param  array{date_from: ?string, date_to: ?string, category_id: ?int, type: ?string}  $filters
+     */
+    private function applyFilters(Builder|QueryBuilder $query, array $filters, string $prefix = ''): void
+    {
         if ($filters['date_from'] !== null) {
-            $query->where('date', '>=', $filters['date_from']);
+            $query->where("{$prefix}date", '>=', $filters['date_from']);
         }
 
         if ($filters['date_to'] !== null) {
-            $query->where('date', '<=', $filters['date_to']);
+            $query->where("{$prefix}date", '<=', $filters['date_to']);
         }
 
         if ($filters['category_id'] !== null) {
-            $query->where('category_id', $filters['category_id']);
+            $query->where("{$prefix}category_id", $filters['category_id']);
         }
 
         if ($filters['type'] !== null) {
-            $query->where('type', $filters['type']);
+            $query->where("{$prefix}type", $filters['type']);
         }
-
-        return $query->orderByDesc('date')->orderByDesc('id');
     }
 
     private function normalizeDate(mixed $value): ?string

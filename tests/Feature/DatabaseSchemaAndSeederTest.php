@@ -21,12 +21,21 @@ test('database schema contains all required tables, columns, and composite/uniqu
 
     $transactionIndexes = collect(Schema::getIndexes('transactions'))->keyBy('name');
     expect($transactionIndexes->has('idx_transactions_user_date'))->toBeTrue()
-        ->and($transactionIndexes['idx_transactions_user_date']['columns'])->toBe(['user_id', 'date']);
+        ->and($transactionIndexes['idx_transactions_user_date']['columns'])->toBe(['user_id', 'date'])
+        ->and($transactionIndexes->has('idx_transactions_user_type_date'))->toBeTrue()
+        ->and($transactionIndexes['idx_transactions_user_type_date']['columns'])->toBe(['user_id', 'type', 'date'])
+        ->and($transactionIndexes->has('idx_transactions_category'))->toBeTrue();
 
     $budgetIndexes = collect(Schema::getIndexes('budgets'))->keyBy('name');
     expect($budgetIndexes->has('budgets_user_category_month_unique'))->toBeTrue()
         ->and($budgetIndexes['budgets_user_category_month_unique']['unique'])->toBeTrue()
-        ->and($budgetIndexes['budgets_user_category_month_unique']['columns'])->toBe(['user_id', 'category_id', 'month']);
+        ->and($budgetIndexes['budgets_user_category_month_unique']['columns'])->toBe(['user_id', 'category_id', 'month'])
+        ->and($budgetIndexes->has('idx_budgets_user_month'))->toBeTrue()
+        ->and($budgetIndexes['idx_budgets_user_month']['columns'])->toBe(['user_id', 'month']);
+
+    $recurringIndexes = collect(Schema::getIndexes('recurring_transactions'))->keyBy('name');
+    expect($recurringIndexes->has('idx_recurring_user_active_day'))->toBeTrue()
+        ->and($recurringIndexes['idx_recurring_user_active_day']['columns'])->toBe(['user_id', 'is_active', 'day_of_month']);
 });
 
 test('budgets table enforces unique user, category, and month constraint', function () {

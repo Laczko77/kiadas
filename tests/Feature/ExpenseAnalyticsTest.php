@@ -58,6 +58,11 @@ test('monthly summary and category breakdown aggregate exact integer minor units
         ->and($summary['expense_formatted'])->toBe('9 520,99 Ft')
         ->and($summary['balance_formatted'])->toBe('490 479,01 Ft');
 
+    $summaryWithCounts = $service->monthlySummaryWithCounts($user, '2026-11');
+    expect($summaryWithCounts['income_count'])->toBe(1)
+        ->and($summaryWithCounts['expense_count'])->toBe(5)
+        ->and($summaryWithCounts['transaction_count'])->toBe(6);
+
     expect($breakdown)->toHaveCount(2)
         ->and($breakdown[0]['category_id'])->toBe($transport->id)
         ->and($breakdown[0]['total_minor'])->toBe(950000)

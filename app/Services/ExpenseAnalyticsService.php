@@ -28,19 +28,51 @@ class ExpenseAnalyticsService
      */
     public function monthlySummary(User|int $user, string $month): array
     {
+        $summary = $this->monthlySummaryWithCounts($user, $month);
+
+        unset($summary['income_count'], $summary['expense_count'], $summary['transaction_count']);
+
+        return $summary;
+    }
+
+    /**
+     * Calculate monthly income, expense, net balance, and per-type transaction counts
+     * in a single SQL aggregation query.
+     *
+     * @return array{
+     *     month: string,
+     *     income_minor: int,
+     *     expense_minor: int,
+     *     balance_minor: int,
+     *     income_formatted: string,
+     *     expense_formatted: string,
+     *     balance_formatted: string,
+     *     income_count: int,
+     *     expense_count: int,
+     *     transaction_count: int,
+     * }
+     */
+    public function monthlySummaryWithCounts(User|int $user, string $month): array
+    {
         $userId = $user instanceof User ? $user->id : $user;
         [$start, $end] = $this->resolveMonthRange($month);
 
-        $totals = DB::table('transactions')
-            ->selectRaw('type, SUM(amount_minor) as total_minor')
+        $rows = DB::table('transactions')
+            ->selectRaw('type, SUM(amount_minor) as total_minor, COUNT(*) as tx_count')
             ->where('user_id', $userId)
             ->whereBetween('date', [$start->toDateString(), $end->toDateString()])
             ->groupBy('type')
-            ->pluck('total_minor', 'type');
+            ->get()
+            ->keyBy('type');
 
-        $incomeMinor = (int) ($totals[TransactionType::Income->value] ?? 0);
-        $expenseMinor = (int) ($totals[TransactionType::Expense->value] ?? 0);
+        $incomeRow = $rows->get(TransactionType::Income->value);
+        $expenseRow = $rows->get(TransactionType::Expense->value);
+
+        $incomeMinor = (int) ($incomeRow->total_minor ?? 0);
+        $expenseMinor = (int) ($expenseRow->total_minor ?? 0);
         $balanceMinor = $incomeMinor - $expenseMinor;
+        $incomeCount = (int) ($incomeRow->tx_count ?? 0);
+        $expenseCount = (int) ($expenseRow->tx_count ?? 0);
 
         return [
             'month' => $month,
@@ -50,6 +82,9 @@ class ExpenseAnalyticsService
             'income_formatted' => Money::formatMinor($incomeMinor),
             'expense_formatted' => Money::formatMinor($expenseMinor),
             'balance_formatted' => Money::formatMinor($balanceMinor),
+            'income_count' => $incomeCount,
+            'expense_count' => $expenseCount,
+            'transaction_count' => $incomeCount + $expenseCount,
         ];
     }
 

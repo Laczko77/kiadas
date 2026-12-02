@@ -9,7 +9,6 @@ use App\Services\ExpenseAnalyticsService;
 use App\Support\Money;
 use App\Support\MonthPeriod;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -25,10 +24,20 @@ class DashboardController extends Controller
         [$monthStart, $monthEnd] = $analytics->resolveMonthRange($month);
         $monthMeta = MonthPeriod::metadata($month);
 
-        $summary = $analytics->monthlySummary($user, $month);
-        $categoryBreakdown = $analytics->monthlyCategoryBreakdown($user, $month, TransactionType::Expense)->values()->all();
+        $summaryWithCounts = $analytics->monthlySummaryWithCounts($user, $month);
+        $summary = [
+            'month' => $summaryWithCounts['month'],
+            'income_minor' => $summaryWithCounts['income_minor'],
+            'expense_minor' => $summaryWithCounts['expense_minor'],
+            'balance_minor' => $summaryWithCounts['balance_minor'],
+            'income_formatted' => $summaryWithCounts['income_formatted'],
+            'expense_formatted' => $summaryWithCounts['expense_formatted'],
+            'balance_formatted' => $summaryWithCounts['balance_formatted'],
+        ];
+        $categoryBreakdownCollection = $analytics->monthlyCategoryBreakdown($user, $month, TransactionType::Expense)->values();
+        $categoryBreakdown = $categoryBreakdownCollection->all();
         $yearlyTrend = $analytics->yearlyTrend($user, $month)->values();
-        $budgets = $budgetStatusService->forUserAndMonth($user, $month);
+        $budgets = $budgetStatusService->forUserAndMonth($user, $month, $categoryBreakdownCollection);
         $budgetSummary = $budgetStatusService->summarize($budgets);
 
         $previousEntry = $yearlyTrend->get(10);
@@ -44,15 +53,8 @@ class DashboardController extends Controller
         $yearlyExpenseMinor = (int) $yearlyTrend->sum('expense_minor');
         $yearlyBalanceMinor = $yearlyIncomeMinor - $yearlyExpenseMinor;
 
-        $typeCounts = DB::table('transactions')
-            ->selectRaw('type, COUNT(*) as tx_count')
-            ->where('user_id', $user->id)
-            ->whereBetween('date', [$monthStart->toDateString(), $monthEnd->toDateString()])
-            ->groupBy('type')
-            ->pluck('tx_count', 'type');
-
-        $incomeCount = (int) ($typeCounts[TransactionType::Income->value] ?? 0);
-        $expenseCount = (int) ($typeCounts[TransactionType::Expense->value] ?? 0);
+        $incomeCount = $summaryWithCounts['income_count'];
+        $expenseCount = $summaryWithCounts['expense_count'];
 
         $recentTransactions = Transaction::query()
             ->forUser($user)

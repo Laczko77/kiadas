@@ -43,15 +43,15 @@ class TransactionCsvService
 
             fputcsv($handle, self::EXPECTED_HEADERS, ',', '"', '');
 
-            $query = $this->queryService->filteredQuery($user, $filters);
+            $query = $this->queryService->filteredExportQuery($user, $filters);
 
             foreach ($query->cursor() as $transaction) {
                 fputcsv($handle, [
-                    $transaction->date->toDateString(),
-                    $transaction->type->value,
-                    $this->escapeFormula($transaction->category?->name ?? ''),
-                    Money::minorToDecimal($transaction->amount_minor),
-                    $this->escapeFormula($transaction->description ?? ''),
+                    (string) $transaction->date,
+                    (string) $transaction->type,
+                    $this->escapeFormula((string) ($transaction->category_name ?? '')),
+                    Money::minorToDecimal((int) $transaction->amount_minor),
+                    $this->escapeFormula((string) ($transaction->description ?? '')),
                 ], ',', '"', '');
             }
 

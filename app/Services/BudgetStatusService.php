@@ -50,8 +50,11 @@ class BudgetStatusService
      *     alert_message: ?string,
      * }>
      */
-    public function forUserAndMonth(User|int $user, string $month): Collection
-    {
+    public function forUserAndMonth(
+        User|int $user,
+        string $month,
+        ?Collection $precomputedExpenseBreakdown = null,
+    ): Collection {
         $userId = $user instanceof User ? $user->id : $user;
         $this->analytics->resolveMonthRange($month);
 
@@ -65,8 +68,8 @@ class BudgetStatusService
             return collect();
         }
 
-        $spendingByCategory = $this->analytics
-            ->monthlyCategoryBreakdown($userId, $month, TransactionType::Expense)
+        $spendingByCategory = ($precomputedExpenseBreakdown ?? $this->analytics
+            ->monthlyCategoryBreakdown($userId, $month, TransactionType::Expense))
             ->keyBy('category_id');
 
         return $budgets
