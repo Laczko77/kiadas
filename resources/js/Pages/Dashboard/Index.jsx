@@ -1,3 +1,4 @@
+import BudgetStatusWidget from '@/Components/Dashboard/BudgetStatusWidget';
 import CategoryBreakdownChart from '@/Components/Dashboard/CategoryBreakdownChart';
 import KpiSummaryGrid from '@/Components/Dashboard/KpiSummaryGrid';
 import MonthSelector from '@/Components/Dashboard/MonthSelector';
@@ -15,6 +16,8 @@ export default function DashboardIndex({
     categoryBreakdown,
     yearlyTrend,
     yearlyTotals,
+    budgets,
+    budgetSummary,
     recentTransactions,
     monthStats,
 }) {
@@ -69,6 +72,12 @@ export default function DashboardIndex({
                     summary={summary}
                     comparison={comparison}
                     monthStats={monthStats}
+                />
+
+                <BudgetStatusWidget
+                    budgets={budgets}
+                    budgetSummary={budgetSummary}
+                    monthMeta={monthMeta}
                 />
 
                 <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
