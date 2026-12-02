@@ -156,7 +156,7 @@ vercel --prod
 
 ---
 
-## Mit tanultam ebből a projektből (egyszerűen összefoglalva)
+## Mit tanultam ebből a projektből
 
 1. **A szerver és az adatbázis legyen ugyanabban a régióban:** Az első Vercel telepítés után az oldalváltások kicsit „akadoztak”, mert a Vercel függvény az USA keleti partján (`iad1`) futott, miközben a Neon adatbázis Frankfurtban volt — így minden SQL lekérdezés átszelte az Atlanti-óceánt. Miután a Vercel régiót is Frankfurtba (`fra1`) tettem, drasztikusan csökkent a válaszidő.
 2. **A serverless környezet másképp működik, mint egy saját szerver:** Vercelen a fájlrendszer csak olvasható (csak a `/tmp` írható), ezért a Laravel gyorsítótárait és a Blade fordított nézeteit `/tmp` alá kell irányítani, a naplózást `stderr`-re kell állítani, és a fájl/SQLite helyett külső adatbázist + cookie sessiont érdemes használni.
