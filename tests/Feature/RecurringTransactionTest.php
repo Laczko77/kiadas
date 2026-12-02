@@ -241,3 +241,52 @@ test('recurring transaction validation and policy authorization reject invalid i
         ->delete("/recurring-transactions/{$otherRecurring->id}")
         ->assertForbidden();
 });
+
+test('vercel cron endpoint requires configured bearer secret and processes due transactions idempotently', function () {
+    $user = User::factory()->create();
+    $housing = Category::factory()->expense()->create(['name' => 'Lakhatás']);
+
+    RecurringTransaction::factory()->create([
+        'user_id' => $user->id,
+        'category_id' => $housing->id,
+        'type' => TransactionType::Expense,
+        'amount_minor' => 15000000,
+        'description' => 'Havi albérlet',
+        'day_of_month' => 5,
+        'last_run_at' => null,
+        'is_active' => true,
+    ]);
+
+    try {
+        Carbon::setTestNow(Carbon::parse('2026-12-05 00:05:00'));
+
+        config(['services.vercel.cron_secret' => null]);
+        $this->getJson('/cron/process-recurring')->assertStatus(503);
+
+        config(['services.vercel.cron_secret' => 'test-cron-secret']);
+        $this->getJson('/cron/process-recurring')->assertUnauthorized();
+        $this->withToken('wrong-secret')
+            ->getJson('/cron/process-recurring')
+            ->assertUnauthorized();
+
+        $this->withToken('test-cron-secret')
+            ->getJson('/cron/process-recurring')
+            ->assertOk()
+            ->assertJson([
+                'status' => 'ok',
+                'processed' => 1,
+            ]);
+
+        $this->withToken('test-cron-secret')
+            ->getJson('/cron/process-recurring')
+            ->assertOk()
+            ->assertJson([
+                'status' => 'ok',
+                'processed' => 0,
+            ]);
+
+        expect(Transaction::where('user_id', $user->id)->count())->toBe(1);
+    } finally {
+        Carbon::setTestNow();
+    }
+});
