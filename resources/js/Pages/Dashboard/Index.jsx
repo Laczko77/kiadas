@@ -47,11 +47,11 @@ export default function DashboardIndex({
             header={
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                     <div>
-                        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
+                        <h1 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-slate-100">
                             Pénzügyi áttekintő
                         </h1>
-                        <p className="mt-1 text-sm text-slate-600">
-                            <span className="font-medium text-slate-800">
+                        <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+                            <span className="font-medium text-slate-800 dark:text-slate-200">
                                 {monthMeta.label}
                             </span>{' '}
                             — havi mérleg, kiadási szerkezet és 12 hónapos trend

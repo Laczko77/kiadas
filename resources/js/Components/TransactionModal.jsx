@@ -98,7 +98,7 @@ export default function TransactionModal({
         >
             <form onSubmit={submit} className="space-y-4">
                 <div>
-                    <span className="block text-sm font-medium text-slate-700">
+                    <span className="block text-sm font-medium text-slate-700 dark:text-slate-300">
                         Típus
                     </span>
                     <div className="mt-1.5 grid grid-cols-2 gap-2">
@@ -107,8 +107,8 @@ export default function TransactionModal({
                             onClick={() => handleTypeChange('expense')}
                             className={`cursor-pointer rounded-xl border px-3 py-2 text-sm font-semibold transition ${
                                 data.type === 'expense'
-                                    ? 'border-rose-600 bg-rose-50 text-rose-700'
-                                    : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                                    ? 'border-rose-600 bg-rose-50 text-rose-700 dark:border-rose-500 dark:bg-rose-500/15 dark:text-rose-300'
+                                    : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'
                             }`}
                         >
                             Kiadás
@@ -118,15 +118,15 @@ export default function TransactionModal({
                             onClick={() => handleTypeChange('income')}
                             className={`cursor-pointer rounded-xl border px-3 py-2 text-sm font-semibold transition ${
                                 data.type === 'income'
-                                    ? 'border-emerald-600 bg-emerald-50 text-emerald-700'
-                                    : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                                    ? 'border-emerald-600 bg-emerald-50 text-emerald-700 dark:border-emerald-500 dark:bg-emerald-500/15 dark:text-emerald-300'
+                                    : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'
                             }`}
                         >
                             Bevétel
                         </button>
                     </div>
                     {errors.type && (
-                        <p className="mt-1.5 text-xs font-medium text-rose-600">
+                        <p className="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">
                             {errors.type}
                         </p>
                     )}
@@ -135,7 +135,7 @@ export default function TransactionModal({
                 <div>
                     <label
                         htmlFor="tx-category"
-                        className="block text-sm font-medium text-slate-700"
+                        className="block text-sm font-medium text-slate-700 dark:text-slate-300"
                     >
                         Kategória
                     </label>
@@ -146,7 +146,7 @@ export default function TransactionModal({
                             setData('category_id', event.target.value)
                         }
                         required
-                        className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-xs focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 focus:outline-none"
+                        className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-xs focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                     >
                         <option value="" disabled>
                             Válassz kategóriát...
@@ -159,7 +159,7 @@ export default function TransactionModal({
                         ))}
                     </select>
                     {errors.category_id && (
-                        <p className="mt-1.5 text-xs font-medium text-rose-600">
+                        <p className="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">
                             {errors.category_id}
                         </p>
                     )}
@@ -169,7 +169,7 @@ export default function TransactionModal({
                     <div>
                         <label
                             htmlFor="tx-amount"
-                            className="block text-sm font-medium text-slate-700"
+                            className="block text-sm font-medium text-slate-700 dark:text-slate-300"
                         >
                             Összeg (Ft)
                         </label>
@@ -183,10 +183,10 @@ export default function TransactionModal({
                                 setData('amount', event.target.value)
                             }
                             required
-                            className="mt-1.5 block w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 shadow-xs focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 focus:outline-none"
+                            className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 tabular-nums shadow-xs focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                         />
                         {errors.amount && (
-                            <p className="mt-1.5 text-xs font-medium text-rose-600">
+                            <p className="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">
                                 {errors.amount}
                             </p>
                         )}
@@ -195,7 +195,7 @@ export default function TransactionModal({
                     <div>
                         <label
                             htmlFor="tx-date"
-                            className="block text-sm font-medium text-slate-700"
+                            className="block text-sm font-medium text-slate-700 dark:text-slate-300"
                         >
                             Dátum
                         </label>
@@ -207,10 +207,10 @@ export default function TransactionModal({
                                 setData('date', event.target.value)
                             }
                             required
-                            className="mt-1.5 block w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 shadow-xs focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 focus:outline-none"
+                            className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-xs focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                         />
                         {errors.date && (
-                            <p className="mt-1.5 text-xs font-medium text-rose-600">
+                            <p className="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">
                                 {errors.date}
                             </p>
                         )}
@@ -220,7 +220,7 @@ export default function TransactionModal({
                 <div>
                     <label
                         htmlFor="tx-description"
-                        className="block text-sm font-medium text-slate-700"
+                        className="block text-sm font-medium text-slate-700 dark:text-slate-300"
                     >
                         Megjegyzés (opcionális)
                     </label>
@@ -233,20 +233,20 @@ export default function TransactionModal({
                         onChange={(event) =>
                             setData('description', event.target.value)
                         }
-                        className="mt-1.5 block w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 shadow-xs focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 focus:outline-none"
+                        className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-xs focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                     />
                     {errors.description && (
-                        <p className="mt-1.5 text-xs font-medium text-rose-600">
+                        <p className="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">
                             {errors.description}
                         </p>
                     )}
                 </div>
 
-                <div className="flex items-center justify-end gap-3 border-t border-slate-200 pt-4">
+                <div className="flex items-center justify-end gap-3 border-t border-slate-200 pt-4 dark:border-slate-800">
                     <button
                         type="button"
                         onClick={onClose}
-                        className="cursor-pointer rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                        className="cursor-pointer rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
                     >
                         Mégse
                     </button>

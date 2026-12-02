@@ -16,10 +16,10 @@ export default function Pagination({ paginator }) {
     }
 
     return (
-        <div className="flex flex-col items-center justify-between gap-3 border-t border-slate-200 px-6 py-4 sm:flex-row">
-            <p className="text-sm text-slate-600">
+        <div className="flex flex-col items-center justify-between gap-3 border-t border-slate-200 px-6 py-4 sm:flex-row dark:border-slate-800">
+            <p className="text-sm text-slate-600 dark:text-slate-400">
                 Megjelenítve:{' '}
-                <span className="font-semibold text-slate-900">
+                <span className="font-semibold text-slate-900 dark:text-slate-100">
                     {paginator.from ?? 0}–{paginator.to ?? 0}
                 </span>{' '}
                 / {paginator.total} tétel
@@ -33,7 +33,7 @@ export default function Pagination({ paginator }) {
                         return (
                             <span
                                 key={`${text}-${index}`}
-                                className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-400"
+                                className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-400 dark:border-slate-800 dark:bg-slate-800/50 dark:text-slate-500"
                             >
                                 {text}
                             </span>
@@ -49,7 +49,7 @@ export default function Pagination({ paginator }) {
                             className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
                                 link.active
                                     ? 'border-emerald-600 bg-emerald-600 text-white'
-                                    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                                    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'
                             }`}
                         >
                             {text}

@@ -1,3 +1,4 @@
+import { useSystemDarkMode } from '@/hooks/useSystemDarkMode';
 import { formatPercentHu } from '@/utils/formatters';
 import { Link } from '@inertiajs/react';
 import {
@@ -18,6 +19,7 @@ export default function CategoryBreakdownChart({
     const canvasRef = useRef(null);
     const chartRef = useRef(null);
     const [hoveredIndex, setHoveredIndex] = useState(null);
+    const isDark = useSystemDarkMode();
 
     useEffect(() => {
         setHoveredIndex(null);
@@ -46,7 +48,7 @@ export default function CategoryBreakdownChart({
                         backgroundColor: items.map(
                             (item) => item.category_color || '#64748b',
                         ),
-                        borderColor: '#ffffff',
+                        borderColor: isDark ? '#0f172a' : '#ffffff',
                         borderWidth: 2.5,
                         hoverOffset: 6,
                     },
@@ -71,7 +73,11 @@ export default function CategoryBreakdownChart({
                         display: false,
                     },
                     tooltip: {
-                        backgroundColor: '#0f172a',
+                        backgroundColor: isDark ? '#020617' : '#0f172a',
+                        borderColor: isDark
+                            ? 'rgba(148, 163, 184, 0.25)'
+                            : 'transparent',
+                        borderWidth: isDark ? 1 : 0,
                         titleColor: '#f8fafc',
                         bodyColor: '#e2e8f0',
                         padding: 10,
@@ -102,7 +108,7 @@ export default function CategoryBreakdownChart({
                 chartRef.current = null;
             }
         };
-    }, [items]);
+    }, [items, isDark]);
 
     const highlightSlice = (index) => {
         setHoveredIndex(index);
@@ -121,13 +127,13 @@ export default function CategoryBreakdownChart({
     };
 
     return (
-        <section className="flex h-full flex-col rounded-2xl border border-slate-200/90 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+        <section className="flex h-full flex-col rounded-2xl border border-slate-200/90 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] dark:border-slate-800 dark:bg-slate-900 dark:shadow-none">
             <div className="flex items-start justify-between gap-3">
                 <div>
-                    <h2 className="text-base font-semibold tracking-tight text-slate-900">
+                    <h2 className="text-base font-semibold tracking-tight text-slate-900 dark:text-slate-100">
                         Kiadások kategóriánként
                     </h2>
-                    <p className="mt-0.5 text-xs text-slate-500">
+                    <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
                         {monthMeta.label} ·{' '}
                         {items.length > 0
                             ? `${items.length} aktív kategória`
@@ -138,7 +144,7 @@ export default function CategoryBreakdownChart({
                 {items.length > 0 && (
                     <Link
                         href={`/transactions?date_from=${monthMeta.date_from}&date_to=${monthMeta.date_to}&type=expense`}
-                        className="shrink-0 text-xs font-semibold text-emerald-700 transition hover:text-emerald-800"
+                        className="shrink-0 text-xs font-semibold text-emerald-700 transition hover:text-emerald-800 dark:text-emerald-400 dark:hover:text-emerald-300"
                     >
                         Szűrés →
                     </Link>
@@ -148,7 +154,7 @@ export default function CategoryBreakdownChart({
             {items.length === 0 ? (
                 <div className="flex flex-1 flex-col items-center justify-center py-10 text-center">
                     <svg
-                        className="h-20 w-20 text-slate-200"
+                        className="h-20 w-20 text-slate-200 dark:text-slate-700"
                         viewBox="0 0 80 80"
                         fill="none"
                     >
@@ -161,16 +167,16 @@ export default function CategoryBreakdownChart({
                             strokeDasharray="6 6"
                         />
                     </svg>
-                    <p className="mt-4 text-sm font-semibold text-slate-800">
+                    <p className="mt-4 text-sm font-semibold text-slate-800 dark:text-slate-200">
                         Nincs rögzített kiadás ebben a hónapban
                     </p>
-                    <p className="mt-1 max-w-xs text-xs leading-relaxed text-slate-500">
+                    <p className="mt-1 max-w-xs text-xs leading-relaxed text-slate-500 dark:text-slate-400">
                         A(z) {monthMeta.label} időszakban még nem történt kiadás.
                         Rögzíts egy tételt, vagy válassz másik hónapot.
                     </p>
                     <Link
                         href="/transactions"
-                        className="mt-4 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50"
+                        className="mt-4 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
                     >
                         Tranzakció felvitele
                     </Link>
@@ -183,18 +189,18 @@ export default function CategoryBreakdownChart({
                             aria-label="Havi kiadások kategóriánként grafikon"
                         />
                         <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-7 text-center">
-                            <span className="line-clamp-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-slate-400">
+                            <span className="line-clamp-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-slate-400 dark:text-slate-400">
                                 {hoveredIndex !== null && items[hoveredIndex]
                                     ? items[hoveredIndex].category_name
                                     : 'Összes kiadás'}
                             </span>
-                            <span className="mt-1 text-sm font-semibold tracking-tight text-slate-900 tabular-nums sm:text-[15px]">
+                            <span className="mt-1 text-sm font-semibold tracking-tight text-slate-900 tabular-nums sm:text-[15px] dark:text-slate-100">
                                 {hoveredIndex !== null && items[hoveredIndex]
                                     ? items[hoveredIndex].total_formatted
                                     : expenseFormatted}
                             </span>
                             {hoveredIndex !== null && items[hoveredIndex] && (
-                                <span className="mt-0.5 text-[11px] font-semibold text-slate-500 tabular-nums">
+                                <span className="mt-0.5 text-[11px] font-semibold text-slate-500 tabular-nums dark:text-slate-400">
                                     {formatPercentHu(
                                         items[hoveredIndex].share_percent,
                                     )}
@@ -203,7 +209,7 @@ export default function CategoryBreakdownChart({
                         </div>
                     </div>
 
-                    <div className="max-h-64 space-y-2 overflow-y-auto border-t border-slate-100 pt-4 pr-1">
+                    <div className="max-h-64 space-y-2 overflow-y-auto border-t border-slate-100 pt-4 pr-1 dark:border-slate-800">
                         {items.map((item, index) => {
                             const isHighlighted = hoveredIndex === index;
                             return (
@@ -214,8 +220,8 @@ export default function CategoryBreakdownChart({
                                     onMouseLeave={() => highlightSlice(null)}
                                     className={`block rounded-xl px-2.5 py-2 transition ${
                                         isHighlighted
-                                            ? 'bg-slate-50'
-                                            : 'hover:bg-slate-50/70'
+                                            ? 'bg-slate-50 dark:bg-slate-800/80'
+                                            : 'hover:bg-slate-50/70 dark:hover:bg-slate-800/50'
                                     }`}
                                 >
                                     <div className="flex items-center justify-between gap-3 text-xs">
@@ -227,16 +233,16 @@ export default function CategoryBreakdownChart({
                                                         item.category_color,
                                                 }}
                                             />
-                                            <span className="truncate font-medium text-slate-800">
+                                            <span className="truncate font-medium text-slate-800 dark:text-slate-200">
                                                 {item.category_name}
                                             </span>
                                         </div>
 
                                         <div className="flex shrink-0 items-center gap-2.5 tabular-nums">
-                                            <span className="font-semibold text-slate-900">
+                                            <span className="font-semibold text-slate-900 dark:text-slate-100">
                                                 {item.total_formatted}
                                             </span>
-                                            <span className="w-11 text-right text-slate-500">
+                                            <span className="w-11 text-right text-slate-500 dark:text-slate-400">
                                                 {formatPercentHu(
                                                     item.share_percent,
                                                 )}
@@ -244,7 +250,7 @@ export default function CategoryBreakdownChart({
                                         </div>
                                     </div>
 
-                                    <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-slate-100">
+                                    <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
                                         <div
                                             className="h-full rounded-full transition-all duration-300"
                                             style={{

@@ -91,10 +91,10 @@ export default function TransactionsIndex({
             header={
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                     <div>
-                        <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+                        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
                             Tranzakciók
                         </h1>
-                        <p className="mt-1 text-sm text-slate-600">
+                        <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
                             Bevételek és kiadások rögzítése, szűrése és kategóriák kezelése.
                         </p>
                     </div>
@@ -103,20 +103,20 @@ export default function TransactionsIndex({
                         <button
                             type="button"
                             onClick={() => setCsvImportOpen(true)}
-                            className="cursor-pointer rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+                            className="cursor-pointer rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
                         >
                             CSV Import
                         </button>
                         <a
                             href={exportUrl}
-                            className="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+                            className="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
                         >
                             CSV Export
                         </a>
                         <button
                             type="button"
                             onClick={() => setCategoryModalOpen(true)}
-                            className="cursor-pointer rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+                            className="cursor-pointer rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
                         >
                             Saját kategóriák
                         </button>
@@ -136,13 +136,13 @@ export default function TransactionsIndex({
             <div className="space-y-6">
                 <form
                     onSubmit={applyFilters}
-                    className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm"
+                    className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:shadow-none"
                 >
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
                         <div>
                             <label
                                 htmlFor="filter-date-from"
-                                className="block text-xs font-medium text-slate-600"
+                                className="block text-xs font-medium text-slate-600 dark:text-slate-400"
                             >
                                 Kezdő dátum
                             </label>
@@ -156,14 +156,14 @@ export default function TransactionsIndex({
                                         date_from: e.target.value,
                                     }))
                                 }
-                                className="mt-1 block w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 focus:outline-none"
+                                className="mt-1 block w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                             />
                         </div>
 
                         <div>
                             <label
                                 htmlFor="filter-date-to"
-                                className="block text-xs font-medium text-slate-600"
+                                className="block text-xs font-medium text-slate-600 dark:text-slate-400"
                             >
                                 Záró dátum
                             </label>
@@ -177,14 +177,14 @@ export default function TransactionsIndex({
                                         date_to: e.target.value,
                                     }))
                                 }
-                                className="mt-1 block w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 focus:outline-none"
+                                className="mt-1 block w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                             />
                         </div>
 
                         <div>
                             <label
                                 htmlFor="filter-type"
-                                className="block text-xs font-medium text-slate-600"
+                                className="block text-xs font-medium text-slate-600 dark:text-slate-400"
                             >
                                 Típus
                             </label>
@@ -197,7 +197,7 @@ export default function TransactionsIndex({
                                         type: e.target.value,
                                     }))
                                 }
-                                className="mt-1 block w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 focus:outline-none"
+                                className="mt-1 block w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                             >
                                 <option value="">Összes típus</option>
                                 <option value="expense">Kiadás</option>
@@ -208,7 +208,7 @@ export default function TransactionsIndex({
                         <div>
                             <label
                                 htmlFor="filter-category"
-                                className="block text-xs font-medium text-slate-600"
+                                className="block text-xs font-medium text-slate-600 dark:text-slate-400"
                             >
                                 Kategória
                             </label>
@@ -221,7 +221,7 @@ export default function TransactionsIndex({
                                         category_id: e.target.value,
                                     }))
                                 }
-                                className="mt-1 block w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 focus:outline-none"
+                                className="mt-1 block w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                             >
                                 <option value="">Összes kategória</option>
                                 {categories.map((category) => (
@@ -239,7 +239,7 @@ export default function TransactionsIndex({
                         <div className="flex items-end gap-2">
                             <button
                                 type="submit"
-                                className="flex-1 cursor-pointer rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-800"
+                                className="flex-1 cursor-pointer rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-800 dark:bg-emerald-600 dark:hover:bg-emerald-700"
                             >
                                 Szűrés
                             </button>
@@ -247,7 +247,7 @@ export default function TransactionsIndex({
                                 <button
                                     type="button"
                                     onClick={resetFilters}
-                                    className="cursor-pointer rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                                    className="cursor-pointer rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
                                 >
                                     Törlés
                                 </button>
@@ -256,29 +256,29 @@ export default function TransactionsIndex({
                     </div>
                 </form>
 
-                <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
-                    <div className="flex items-center justify-between border-b border-slate-200 px-6 py-3.5">
-                        <span className="text-sm font-semibold text-slate-800">
+                <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:shadow-none">
+                    <div className="flex items-center justify-between border-b border-slate-200 px-6 py-3.5 dark:border-slate-800">
+                        <span className="text-sm font-semibold text-slate-800 dark:text-slate-100">
                             Tételek listája
                         </span>
-                        <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600">
+                        <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
                             Összesen {transactions.total} tétel
                         </span>
                     </div>
 
                     {transactions.data.length === 0 ? (
                         <div className="px-6 py-12 text-center">
-                            <p className="text-sm font-medium text-slate-700">
+                            <p className="text-sm font-medium text-slate-700 dark:text-slate-300">
                                 Nincs a feltételeknek megfelelő tranzakció.
                             </p>
-                            <p className="mt-1 text-xs text-slate-500">
+                            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                                 Próbáld meg módosítani a szűrőket, vagy vegyél fel egy új tételt.
                             </p>
                         </div>
                     ) : (
                         <div className="overflow-x-auto">
-                            <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
-                                <thead className="bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-500">
+                            <table className="min-w-full divide-y divide-slate-200 text-left text-sm dark:divide-slate-800">
+                                <thead className="bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:bg-slate-800/60 dark:text-slate-400">
                                     <tr>
                                         <th className="px-6 py-3">Dátum</th>
                                         <th className="px-6 py-3">Kategória</th>
@@ -292,18 +292,18 @@ export default function TransactionsIndex({
                                         </th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-slate-200 bg-white">
+                                <tbody className="divide-y divide-slate-200 bg-white dark:divide-slate-800 dark:bg-slate-900">
                                     {transactions.data.map((transaction) => (
                                         <tr
                                             key={transaction.id}
-                                            className="transition hover:bg-slate-50/80"
+                                            className="transition hover:bg-slate-50/80 dark:hover:bg-slate-800/50"
                                         >
-                                            <td className="whitespace-nowrap px-6 py-3.5 font-medium text-slate-700">
+                                            <td className="whitespace-nowrap px-6 py-3.5 font-medium text-slate-700 tabular-nums dark:text-slate-300">
                                                 {transaction.date}
                                             </td>
                                             <td className="whitespace-nowrap px-6 py-3.5">
                                                 {transaction.category ? (
-                                                    <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-800">
+                                                    <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-800 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
                                                         <span
                                                             className="h-2.5 w-2.5 rounded-full"
                                                             style={{
@@ -319,7 +319,7 @@ export default function TransactionsIndex({
                                                         }
                                                     </span>
                                                 ) : (
-                                                    <span className="text-slate-400">
+                                                    <span className="text-slate-400 dark:text-slate-500">
                                                         —
                                                     </span>
                                                 )}
@@ -329,16 +329,16 @@ export default function TransactionsIndex({
                                                     className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                                                         transaction.type ===
                                                         'income'
-                                                            ? 'bg-emerald-50 text-emerald-700'
-                                                            : 'bg-rose-50 text-rose-700'
+                                                            ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300'
+                                                            : 'bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300'
                                                     }`}
                                                 >
                                                     {transaction.type_label}
                                                 </span>
                                             </td>
-                                            <td className="max-w-xs truncate px-6 py-3.5 text-slate-600">
+                                            <td className="max-w-xs truncate px-6 py-3.5 text-slate-600 dark:text-slate-300">
                                                 {transaction.description ?? (
-                                                    <span className="text-slate-400">
+                                                    <span className="text-slate-400 dark:text-slate-500">
                                                         —
                                                     </span>
                                                 )}
@@ -347,8 +347,8 @@ export default function TransactionsIndex({
                                                 className={`whitespace-nowrap px-6 py-3.5 text-right font-semibold tabular-nums ${
                                                     transaction.type ===
                                                     'income'
-                                                        ? 'text-emerald-700'
-                                                        : 'text-rose-700'
+                                                        ? 'text-emerald-700 dark:text-emerald-400'
+                                                        : 'text-rose-700 dark:text-rose-400'
                                                 }`}
                                             >
                                                 {transaction.type === 'income'
@@ -365,7 +365,7 @@ export default function TransactionsIndex({
                                                                 transaction,
                                                             )
                                                         }
-                                                        className="cursor-pointer text-xs font-semibold text-slate-600 hover:text-slate-900"
+                                                        className="cursor-pointer text-xs font-semibold text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
                                                     >
                                                         Szerkesztés
                                                     </button>
@@ -376,7 +376,7 @@ export default function TransactionsIndex({
                                                                 transaction,
                                                             )
                                                         }
-                                                        className="cursor-pointer text-xs font-semibold text-rose-600 hover:text-rose-800"
+                                                        className="cursor-pointer text-xs font-semibold text-rose-600 hover:text-rose-800 dark:text-rose-400 dark:hover:text-rose-300"
                                                     >
                                                         Törlés
                                                     </button>
@@ -419,15 +419,15 @@ export default function TransactionsIndex({
             >
                 {deletingTransaction && (
                     <div className="space-y-4">
-                        <p className="text-sm text-slate-600">
+                        <p className="text-sm text-slate-600 dark:text-slate-300">
                             Biztosan törölni szeretnéd ezt a tételt?
                         </p>
-                        <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-sm">
-                            <div className="font-semibold text-slate-900">
+                        <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-sm dark:border-slate-700 dark:bg-slate-800/70">
+                            <div className="font-semibold text-slate-900 dark:text-slate-100">
                                 {deletingTransaction.category?.name} —{' '}
                                 {deletingTransaction.amount_formatted}
                             </div>
-                            <div className="mt-1 text-xs text-slate-500">
+                            <div className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                                 {deletingTransaction.date}
                                 {deletingTransaction.description
                                     ? ` · ${deletingTransaction.description}`
@@ -438,7 +438,7 @@ export default function TransactionsIndex({
                             <button
                                 type="button"
                                 onClick={() => setDeletingTransaction(null)}
-                                className="cursor-pointer rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                                className="cursor-pointer rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
                             >
                                 Mégse
                             </button>

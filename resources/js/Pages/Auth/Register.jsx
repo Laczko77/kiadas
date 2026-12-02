@@ -27,7 +27,7 @@ export default function Register() {
                 <div>
                     <label
                         htmlFor="name"
-                        className="block text-sm font-medium text-slate-700"
+                        className="block text-sm font-medium text-slate-700 dark:text-slate-300"
                     >
                         Név
                     </label>
@@ -39,10 +39,10 @@ export default function Register() {
                         autoComplete="name"
                         autoFocus
                         required
-                        className="mt-1.5 block w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 shadow-xs focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 focus:outline-none"
+                        className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-xs focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                     />
                     {errors.name && (
-                        <p className="mt-1.5 text-xs font-medium text-rose-600">
+                        <p className="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">
                             {errors.name}
                         </p>
                     )}
@@ -51,7 +51,7 @@ export default function Register() {
                 <div>
                     <label
                         htmlFor="email"
-                        className="block text-sm font-medium text-slate-700"
+                        className="block text-sm font-medium text-slate-700 dark:text-slate-300"
                     >
                         E-mail-cím
                     </label>
@@ -62,10 +62,10 @@ export default function Register() {
                         onChange={(e) => setData('email', e.target.value)}
                         autoComplete="username"
                         required
-                        className="mt-1.5 block w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 shadow-xs focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 focus:outline-none"
+                        className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-xs focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                     />
                     {errors.email && (
-                        <p className="mt-1.5 text-xs font-medium text-rose-600">
+                        <p className="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">
                             {errors.email}
                         </p>
                     )}
@@ -74,7 +74,7 @@ export default function Register() {
                 <div>
                     <label
                         htmlFor="password"
-                        className="block text-sm font-medium text-slate-700"
+                        className="block text-sm font-medium text-slate-700 dark:text-slate-300"
                     >
                         Jelszó
                     </label>
@@ -85,10 +85,10 @@ export default function Register() {
                         onChange={(e) => setData('password', e.target.value)}
                         autoComplete="new-password"
                         required
-                        className="mt-1.5 block w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 shadow-xs focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 focus:outline-none"
+                        className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-xs focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                     />
                     {errors.password && (
-                        <p className="mt-1.5 text-xs font-medium text-rose-600">
+                        <p className="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">
                             {errors.password}
                         </p>
                     )}
@@ -97,7 +97,7 @@ export default function Register() {
                 <div>
                     <label
                         htmlFor="password_confirmation"
-                        className="block text-sm font-medium text-slate-700"
+                        className="block text-sm font-medium text-slate-700 dark:text-slate-300"
                     >
                         Jelszó megerősítése
                     </label>
@@ -110,10 +110,10 @@ export default function Register() {
                         }
                         autoComplete="new-password"
                         required
-                        className="mt-1.5 block w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 shadow-xs focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 focus:outline-none"
+                        className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-xs focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                     />
                     {errors.password_confirmation && (
-                        <p className="mt-1.5 text-xs font-medium text-rose-600">
+                        <p className="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">
                             {errors.password_confirmation}
                         </p>
                     )}
@@ -128,11 +128,11 @@ export default function Register() {
                 </button>
             </form>
 
-            <p className="mt-6 text-center text-sm text-slate-600">
+            <p className="mt-6 text-center text-sm text-slate-600 dark:text-slate-400">
                 Már van fiókod?{' '}
                 <Link
                     href="/login"
-                    className="font-semibold text-emerald-700 hover:text-emerald-800"
+                    className="font-semibold text-emerald-700 hover:text-emerald-800 dark:text-emerald-400 dark:hover:text-emerald-300"
                 >
                     Bejelentkezés
                 </Link>

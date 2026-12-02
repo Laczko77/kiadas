@@ -74,10 +74,10 @@ export default function CategoryManagerModal({ isOpen, onClose, categories }) {
             <div className="space-y-6">
                 <form
                     onSubmit={submit}
-                    className="rounded-xl border border-slate-200 bg-slate-50/70 p-4"
+                    className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-700 dark:bg-slate-800/60"
                 >
                     <div className="mb-3 flex items-center justify-between">
-                        <h3 className="text-sm font-semibold text-slate-900">
+                        <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                             {editingCategory
                                 ? `Szerkesztés: ${editingCategory.name}`
                                 : 'Új saját kategória létrehozása'}
@@ -86,7 +86,7 @@ export default function CategoryManagerModal({ isOpen, onClose, categories }) {
                             <button
                                 type="button"
                                 onClick={startCreate}
-                                className="cursor-pointer text-xs font-medium text-slate-600 hover:text-slate-900"
+                                className="cursor-pointer text-xs font-medium text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
                             >
                                 Új létrehozása inkább
                             </button>
@@ -97,7 +97,7 @@ export default function CategoryManagerModal({ isOpen, onClose, categories }) {
                         <div className="sm:col-span-5">
                             <label
                                 htmlFor="cat-name"
-                                className="block text-xs font-medium text-slate-600"
+                                className="block text-xs font-medium text-slate-600 dark:text-slate-400"
                             >
                                 Név
                             </label>
@@ -109,10 +109,10 @@ export default function CategoryManagerModal({ isOpen, onClose, categories }) {
                                 onChange={(e) => setData('name', e.target.value)}
                                 placeholder="pl. Egészség"
                                 required
-                                className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 focus:outline-none"
+                                className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
                             />
                             {errors.name && (
-                                <p className="mt-1 text-xs font-medium text-rose-600">
+                                <p className="mt-1 text-xs font-medium text-rose-600 dark:text-rose-400">
                                     {errors.name}
                                 </p>
                             )}
@@ -121,7 +121,7 @@ export default function CategoryManagerModal({ isOpen, onClose, categories }) {
                         <div className="sm:col-span-3">
                             <label
                                 htmlFor="cat-type"
-                                className="block text-xs font-medium text-slate-600"
+                                className="block text-xs font-medium text-slate-600 dark:text-slate-400"
                             >
                                 Típus
                             </label>
@@ -129,13 +129,13 @@ export default function CategoryManagerModal({ isOpen, onClose, categories }) {
                                 id="cat-type"
                                 value={data.type}
                                 onChange={(e) => setData('type', e.target.value)}
-                                className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 focus:outline-none"
+                                className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
                             >
                                 <option value="expense">Kiadás</option>
                                 <option value="income">Bevétel</option>
                             </select>
                             {errors.type && (
-                                <p className="mt-1 text-xs font-medium text-rose-600">
+                                <p className="mt-1 text-xs font-medium text-rose-600 dark:text-rose-400">
                                     {errors.type}
                                 </p>
                             )}
@@ -144,7 +144,7 @@ export default function CategoryManagerModal({ isOpen, onClose, categories }) {
                         <div className="sm:col-span-4">
                             <label
                                 htmlFor="cat-color"
-                                className="block text-xs font-medium text-slate-600"
+                                className="block text-xs font-medium text-slate-600 dark:text-slate-400"
                             >
                                 Szín (hex)
                             </label>
@@ -159,7 +159,7 @@ export default function CategoryManagerModal({ isOpen, onClose, categories }) {
                                     onChange={(e) =>
                                         setData('color', e.target.value)
                                     }
-                                    className="h-9 w-11 cursor-pointer rounded-lg border border-slate-300 bg-white p-0.5"
+                                    className="h-9 w-11 cursor-pointer rounded-lg border border-slate-300 bg-white p-0.5 dark:border-slate-700 dark:bg-slate-900"
                                     aria-label="Színválasztó"
                                 />
                                 <input
@@ -170,11 +170,11 @@ export default function CategoryManagerModal({ isOpen, onClose, categories }) {
                                         setData('color', e.target.value)
                                     }
                                     placeholder="#0ea5e9"
-                                    className="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono text-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 focus:outline-none"
+                                    className="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono text-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
                                 />
                             </div>
                             {errors.color && (
-                                <p className="mt-1 text-xs font-medium text-rose-600">
+                                <p className="mt-1 text-xs font-medium text-rose-600 dark:text-rose-400">
                                     {errors.color}
                                 </p>
                             )}
@@ -197,15 +197,15 @@ export default function CategoryManagerModal({ isOpen, onClose, categories }) {
                 </form>
 
                 <div>
-                    <h3 className="mb-2 text-sm font-semibold text-slate-900">
+                    <h3 className="mb-2 text-sm font-semibold text-slate-900 dark:text-slate-100">
                         Saját kategóriák ({customCategories.length})
                     </h3>
                     {customCategories.length === 0 ? (
-                        <p className="rounded-xl border border-dashed border-slate-200 p-4 text-center text-xs text-slate-500">
+                        <p className="rounded-xl border border-dashed border-slate-200 p-4 text-center text-xs text-slate-500 dark:border-slate-700 dark:text-slate-400">
                             Még nem hoztál létre saját kategóriát.
                         </p>
                     ) : (
-                        <div className="divide-y divide-slate-200 rounded-xl border border-slate-200">
+                        <div className="divide-y divide-slate-200 rounded-xl border border-slate-200 dark:divide-slate-800 dark:border-slate-800">
                             {customCategories.map((category) => (
                                 <div
                                     key={category.id}
@@ -218,14 +218,14 @@ export default function CategoryManagerModal({ isOpen, onClose, categories }) {
                                                 backgroundColor: category.color,
                                             }}
                                         />
-                                        <span className="text-sm font-medium text-slate-800">
+                                        <span className="text-sm font-medium text-slate-800 dark:text-slate-200">
                                             {category.name}
                                         </span>
                                         <span
                                             className={`rounded-full px-2 py-0.5 text-xs font-medium ${
                                                 category.type === 'income'
-                                                    ? 'bg-emerald-50 text-emerald-700'
-                                                    : 'bg-rose-50 text-rose-700'
+                                                    ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300'
+                                                    : 'bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300'
                                             }`}
                                         >
                                             {category.type === 'income'
@@ -237,7 +237,7 @@ export default function CategoryManagerModal({ isOpen, onClose, categories }) {
                                         <button
                                             type="button"
                                             onClick={() => startEdit(category)}
-                                            className="cursor-pointer text-xs font-medium text-slate-600 hover:text-slate-900"
+                                            className="cursor-pointer text-xs font-medium text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
                                         >
                                             Szerkesztés
                                         </button>
@@ -246,7 +246,7 @@ export default function CategoryManagerModal({ isOpen, onClose, categories }) {
                                             onClick={() =>
                                                 deleteCategory(category.id)
                                             }
-                                            className="cursor-pointer text-xs font-medium text-rose-600 hover:text-rose-800"
+                                            className="cursor-pointer text-xs font-medium text-rose-600 hover:text-rose-800 dark:text-rose-400 dark:hover:text-rose-300"
                                         >
                                             Törlés
                                         </button>
@@ -258,14 +258,14 @@ export default function CategoryManagerModal({ isOpen, onClose, categories }) {
                 </div>
 
                 <div>
-                    <h3 className="mb-2 text-sm font-semibold text-slate-900">
+                    <h3 className="mb-2 text-sm font-semibold text-slate-900 dark:text-slate-100">
                         Alapértelmezett globális kategóriák (csak olvasható)
                     </h3>
                     <div className="flex flex-wrap gap-2">
                         {globalCategories.map((category) => (
                             <span
                                 key={category.id}
-                                className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-700"
+                                className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                             >
                                 <span
                                     className="h-2.5 w-2.5 rounded-full"

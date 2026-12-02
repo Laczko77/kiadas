@@ -77,7 +77,7 @@ export default function BudgetModal({
                 <div>
                     <label
                         htmlFor="budget-category"
-                        className="block text-sm font-medium text-slate-700"
+                        className="block text-sm font-medium text-slate-700 dark:text-slate-300"
                     >
                         Kiadási kategória
                     </label>
@@ -88,7 +88,7 @@ export default function BudgetModal({
                             setData('category_id', event.target.value)
                         }
                         required
-                        className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-xs focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 focus:outline-none"
+                        className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-xs focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                     >
                         <option value="" disabled>
                             Válassz kategóriát...
@@ -108,7 +108,7 @@ export default function BudgetModal({
                         })}
                     </select>
                     {errors.category_id && (
-                        <p className="mt-1.5 text-xs font-medium text-rose-600">
+                        <p className="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">
                             {errors.category_id}
                         </p>
                     )}
@@ -117,7 +117,7 @@ export default function BudgetModal({
                 <div>
                     <label
                         htmlFor="budget-month"
-                        className="block text-sm font-medium text-slate-700"
+                        className="block text-sm font-medium text-slate-700 dark:text-slate-300"
                     >
                         Hónap
                     </label>
@@ -129,10 +129,10 @@ export default function BudgetModal({
                             setData('month', event.target.value)
                         }
                         required
-                        className="mt-1.5 block w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 tabular-nums shadow-xs focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 focus:outline-none"
+                        className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 tabular-nums shadow-xs focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                     />
                     {errors.month && (
-                        <p className="mt-1.5 text-xs font-medium text-rose-600">
+                        <p className="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">
                             {errors.month}
                         </p>
                     )}
@@ -141,7 +141,7 @@ export default function BudgetModal({
                 <div>
                     <label
                         htmlFor="budget-limit"
-                        className="block text-sm font-medium text-slate-700"
+                        className="block text-sm font-medium text-slate-700 dark:text-slate-300"
                     >
                         Havi limit (Ft)
                     </label>
@@ -155,20 +155,20 @@ export default function BudgetModal({
                             setData('limit', event.target.value)
                         }
                         required
-                        className="mt-1.5 block w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 tabular-nums shadow-xs focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 focus:outline-none"
+                        className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 tabular-nums shadow-xs focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                     />
                     {errors.limit && (
-                        <p className="mt-1.5 text-xs font-medium text-rose-600">
+                        <p className="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">
                             {errors.limit}
                         </p>
                     )}
                 </div>
 
-                <div className="flex items-center justify-end gap-3 border-t border-slate-200 pt-4">
+                <div className="flex items-center justify-end gap-3 border-t border-slate-200 pt-4 dark:border-slate-800">
                     <button
                         type="button"
                         onClick={onClose}
-                        className="cursor-pointer rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                        className="cursor-pointer rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
                     >
                         Mégse
                     </button>

@@ -4,24 +4,30 @@ import { Link } from '@inertiajs/react';
 const STATUS_STYLES = {
     ok: {
         badgeLabel: 'Kereten belül',
-        badgeClass: 'border-emerald-200/80 bg-emerald-50 text-emerald-700',
-        barClass: 'bg-emerald-600',
-        trackClass: 'bg-emerald-100/70',
-        cardBorderClass: 'border-slate-200/90 bg-white',
+        badgeClass:
+            'border-emerald-200/80 bg-emerald-50 text-emerald-700 dark:border-emerald-500/25 dark:bg-emerald-500/10 dark:text-emerald-300',
+        barClass: 'bg-emerald-600 dark:bg-emerald-500',
+        trackClass: 'bg-emerald-100/70 dark:bg-emerald-950/60',
+        cardBorderClass:
+            'border-slate-200/90 bg-white dark:border-slate-800 dark:bg-slate-900',
     },
     warning: {
         badgeLabel: '80% felett',
-        badgeClass: 'border-amber-200/90 bg-amber-50 text-amber-800',
-        barClass: 'bg-amber-500',
-        trackClass: 'bg-amber-100/80',
-        cardBorderClass: 'border-amber-200/80 bg-white',
+        badgeClass:
+            'border-amber-200/90 bg-amber-50 text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/15 dark:text-amber-300',
+        barClass: 'bg-amber-500 dark:bg-amber-400',
+        trackClass: 'bg-amber-100/80 dark:bg-amber-950/60',
+        cardBorderClass:
+            'border-amber-200/80 bg-white dark:border-amber-500/30 dark:bg-slate-900',
     },
     exceeded: {
         badgeLabel: 'Költségkeret túllépve!',
-        badgeClass: 'border-rose-200/90 bg-rose-50 text-rose-700',
-        barClass: 'bg-rose-600',
-        trackClass: 'bg-rose-100/80',
-        cardBorderClass: 'border-rose-200/90 bg-rose-50/20',
+        badgeClass:
+            'border-rose-200/90 bg-rose-50 text-rose-700 dark:border-rose-500/30 dark:bg-rose-500/15 dark:text-rose-300',
+        barClass: 'bg-rose-600 dark:bg-rose-500',
+        trackClass: 'bg-rose-100/80 dark:bg-rose-950/60',
+        cardBorderClass:
+            'border-rose-200/90 bg-rose-50/20 dark:border-rose-500/30 dark:bg-rose-950/20',
     },
 };
 
@@ -34,7 +40,7 @@ export function BudgetStatusCard({
 
     return (
         <article
-            className={`flex flex-col justify-between rounded-2xl border p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)] ${style.cardBorderClass}`}
+            className={`flex flex-col justify-between rounded-2xl border p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)] dark:shadow-none ${style.cardBorderClass}`}
         >
             <div>
                 <div className="flex items-start justify-between gap-2">
@@ -46,7 +52,7 @@ export function BudgetStatusCard({
                             className="h-2.5 w-2.5 shrink-0 rounded-full"
                             style={{ backgroundColor: budget.category_color }}
                         />
-                        <span className="truncate text-sm font-semibold text-slate-900 group-hover:text-emerald-700">
+                        <span className="truncate text-sm font-semibold text-slate-900 group-hover:text-emerald-700 dark:text-slate-100 dark:group-hover:text-emerald-400">
                             {budget.category_name}
                         </span>
                     </Link>
@@ -60,10 +66,10 @@ export function BudgetStatusCard({
 
                 <div className="mt-3 flex items-baseline justify-between gap-2 text-xs tabular-nums">
                     <div>
-                        <span className="text-sm font-semibold text-slate-900">
+                        <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                             {budget.spent_formatted}
                         </span>
-                        <span className="text-slate-500">
+                        <span className="text-slate-500 dark:text-slate-400">
                             {' '}
                             / {budget.limit_formatted}
                         </span>
@@ -71,10 +77,10 @@ export function BudgetStatusCard({
                     <span
                         className={`font-semibold ${
                             budget.status === 'exceeded'
-                                ? 'text-rose-700'
+                                ? 'text-rose-700 dark:text-rose-400'
                                 : budget.status === 'warning'
-                                  ? 'text-amber-700'
-                                  : 'text-slate-700'
+                                  ? 'text-amber-700 dark:text-amber-300'
+                                  : 'text-slate-700 dark:text-slate-300'
                         }`}
                     >
                         {formatPercentHu(budget.usage_percent)}
@@ -91,15 +97,15 @@ export function BudgetStatusCard({
                 </div>
             </div>
 
-            <div className="mt-3 flex items-center justify-between gap-2 border-t border-slate-100 pt-2.5 text-xs">
+            <div className="mt-3 flex items-center justify-between gap-2 border-t border-slate-100 pt-2.5 text-xs dark:border-slate-800">
                 {budget.overspent_formatted ? (
-                    <span className="font-medium text-rose-700 tabular-nums">
+                    <span className="font-medium text-rose-700 tabular-nums dark:text-rose-400">
                         Túllépés: {budget.overspent_formatted}
                     </span>
                 ) : (
-                    <span className="text-slate-500 tabular-nums">
+                    <span className="text-slate-500 tabular-nums dark:text-slate-400">
                         Maradt:{' '}
-                        <span className="font-medium text-slate-700">
+                        <span className="font-medium text-slate-700 dark:text-slate-200">
                             {budget.remaining_formatted}
                         </span>
                     </span>
