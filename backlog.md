@@ -204,7 +204,7 @@ Ez a dokumentum a [PRD.md](./PRD.md) alapján készült fejlesztési terv és fe
 
 ### EPIC-6: Költségkeretek (Budgets) és Figyelmeztetések
 
-- [ ] **BL-16: Költségkeret-kiértékelő üzleti logika** (`P1` · `Fázis 2`)
+- [x] **BL-16: Költségkeret-kiértékelő üzleti logika** (`P1` · `Fázis 2`)
   * **Előfeltétel:** `BL-11`
   * **Feladat:**
     * Service létrehozása (pl. `App\Services\BudgetStatusService`), amely adott felhasználóra és hónapra összeveti a `budgets` rekordokat az aktuális havi kategória-költéssel (`SUM(amount_minor)`).
@@ -215,7 +215,7 @@ Ez a dokumentum a [PRD.md](./PRD.md) alapján készült fejlesztési terv és fe
   * **Elfogadási kritérium:**
     * A határértékek pontosan működnek (pl. 79.9% -> zöld, 80.0% -> sárga, 100.0% -> sárga, 100.1% -> piros).
 
-- [ ] **BL-17: Költségkeretek kezelő oldal és Dashboard widget** (`P1` · `Fázis 2`)
+- [x] **BL-17: Költségkeretek kezelő oldal és Dashboard widget** (`P1` · `Fázis 2`)
   * **Előfeltétel:** `BL-14`, `BL-16`
   * **Feladat:**
     * Költségkeretek listázása, új havi limit létrehozása, meglévő szerkesztése és törlése a **Költségkeretek & Ismétlődő tételek** oldalon.
@@ -224,7 +224,7 @@ Ez a dokumentum a [PRD.md](./PRD.md) alapján készült fejlesztési terv és fe
   * **Elfogadási kritérium:**
     * A felhasználó be tud állítani havi keretet kiadás típusú kategóriákra, és a Dashboardon azonnal látszik a zöld/sárga/piros visszajelzés.
 
-- [ ] **BL-18: Költségkeret tesztek** (`P0` · `Fázis 2`)
+- [x] **BL-18: Költségkeret tesztek** (`P0` · `Fázis 2`)
   * **Előfeltétel:** `BL-16`
   * **Feladat:**
     * Teszt a `< 80%`, `80%–100%` és `> 100%` állapotokra és az alert flagekre.
