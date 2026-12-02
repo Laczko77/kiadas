@@ -1,43 +1,102 @@
+import CategoryBreakdownChart from '@/Components/Dashboard/CategoryBreakdownChart';
+import KpiSummaryGrid from '@/Components/Dashboard/KpiSummaryGrid';
+import MonthSelector from '@/Components/Dashboard/MonthSelector';
+import RecentMonthTransactions from '@/Components/Dashboard/RecentMonthTransactions';
+import YearlyTrendChart from '@/Components/Dashboard/YearlyTrendChart';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
-import { Head, Link } from '@inertiajs/react';
+import { Head, router } from '@inertiajs/react';
+import { useCallback } from 'react';
 
-export default function DashboardIndex() {
+export default function DashboardIndex({
+    selectedMonth,
+    monthMeta,
+    summary,
+    comparison,
+    categoryBreakdown,
+    yearlyTrend,
+    yearlyTotals,
+    recentTransactions,
+    monthStats,
+}) {
+    const handleMonthChange = useCallback(
+        (nextMonth) => {
+            if (!nextMonth || nextMonth === selectedMonth) {
+                return;
+            }
+
+            router.get(
+                '/dashboard',
+                { month: nextMonth },
+                {
+                    preserveState: true,
+                    preserveScroll: true,
+                },
+            );
+        },
+        [selectedMonth],
+    );
+
+    const topCategory =
+        categoryBreakdown.length > 0 ? categoryBreakdown[0] : null;
+
     return (
         <AuthenticatedLayout
             header={
-                <div>
-                    <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-                        Dashboard
-                    </h1>
-                    <p className="mt-1 text-sm text-slate-600">
-                        Havi egyenleg, kategória szerinti bontás és éves pénzügyi trendek.
-                    </p>
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                    <div>
+                        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
+                            Pénzügyi áttekintő
+                        </h1>
+                        <p className="mt-1 text-sm text-slate-600">
+                            <span className="font-medium text-slate-800">
+                                {monthMeta.label}
+                            </span>{' '}
+                            — havi mérleg, kiadási szerkezet és 12 hónapos trend
+                        </p>
+                    </div>
+
+                    <MonthSelector
+                        monthMeta={monthMeta}
+                        onChangeMonth={handleMonthChange}
+                    />
                 </div>
             }
         >
             <Head title="Dashboard" />
 
-            <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm">
-                <h2 className="text-base font-semibold text-slate-900">
-                    Kiadáskövető áttekintés előkészítve
-                </h2>
-                <p className="mt-2 text-sm text-slate-600">
-                    A havi KPI kártyák, a Chart.js grafikonok és a költségkeret-figyelmeztetések a következő fejlesztési lépésekben kerülnek ide.
-                </p>
-                <div className="mt-4 flex flex-wrap gap-3">
-                    <Link
-                        href="/transactions"
-                        className="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700"
-                    >
-                        Tranzakciók megnyitása
-                    </Link>
-                    <Link
-                        href="/budgets"
-                        className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
-                    >
-                        Költségkeretek & Ismétlődő tételek
-                    </Link>
+            <div className="space-y-6">
+                <KpiSummaryGrid
+                    summary={summary}
+                    comparison={comparison}
+                    monthStats={monthStats}
+                />
+
+                <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+                    <div className="min-w-0 lg:col-span-7">
+                        <YearlyTrendChart
+                            series={yearlyTrend}
+                            yearlyTotals={yearlyTotals}
+                            selectedMonth={selectedMonth}
+                            onSelectMonth={handleMonthChange}
+                        />
+                    </div>
+
+                    <div className="min-w-0 lg:col-span-5">
+                        <CategoryBreakdownChart
+                            items={categoryBreakdown}
+                            expenseFormatted={summary.expense_formatted}
+                            monthMeta={monthMeta}
+                        />
+                    </div>
                 </div>
+
+                <RecentMonthTransactions
+                    transactions={recentTransactions}
+                    monthMeta={monthMeta}
+                    monthStats={monthStats}
+                    topCategory={topCategory}
+                    expenseToIncomePercent={comparison.expense_to_income_percent}
+                />
             </div>
         </AuthenticatedLayout>
     );
