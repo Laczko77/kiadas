@@ -12,6 +12,31 @@ export default defineConfig({
         react(),
         tailwindcss(),
     ],
+    build: {
+        rolldownOptions: {
+            output: {
+                codeSplitting: {
+                    groups: [
+                        {
+                            name: 'vendor-react',
+                            test: /node_modules[/\\](?:react|react-dom|scheduler)[/\\]/,
+                            priority: 30,
+                        },
+                        {
+                            name: 'vendor-inertia',
+                            test: /node_modules[/\\](?:@inertiajs|axios|es-toolkit)[/\\]/,
+                            priority: 25,
+                        },
+                        {
+                            name: 'vendor-charts',
+                            test: /node_modules[/\\](?:chart\.js|@kurkle)[/\\]/,
+                            priority: 20,
+                        },
+                    ],
+                },
+            },
+        },
+    },
     server: {
         watch: {
             ignored: ['**/storage/framework/views/**'],

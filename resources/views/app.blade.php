@@ -3,8 +3,10 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="Kiadáskövető — személyes pénzügyi nyilvántartó, havi költségkeret-figyelő és automatizált ismétlődő tétel-kezelő.">
 
         <title inertia>{{ config('app.name', 'Kiadáskövető') }}</title>
+        <link rel="icon" href="/favicon.ico">
 
         <script>
             (function () {

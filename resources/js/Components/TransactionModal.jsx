@@ -2,7 +2,14 @@ import Modal from '@/Components/Modal';
 import { useForm } from '@inertiajs/react';
 import { useEffect, useMemo } from 'react';
 
-const todayString = () => new Date().toISOString().slice(0, 10);
+const todayString = () => {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const day = String(now.getDate()).padStart(2, '0');
+
+    return `${year}-${month}-${day}`;
+};
 
 export default function TransactionModal({
     isOpen,
