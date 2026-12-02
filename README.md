@@ -131,4 +131,24 @@ Minden összesítő lekérdezés (`ExpenseAnalyticsService`, `BudgetStatusServic
 ### 3. `expenses:process-recurring` idempotencia biztosítása
 
 - A `RecurringTransaction::dueOn($today)` scope csak az aktív (`is_active = true`), aznapi (`day_of_month = $today->day`) és az adott hónapban még nem futott (`last_run_at IS NULL OR last_run_at < $monthStart`) tételeket választja ki.
-- A `ProcessRecurringTransactions` parancs minden esedékes rekordot külön `DB::transaction()` blokkon belül, `lockForUpdate()` újraellenőrzéssel dolgoz fel: létrehozza a `Transaction` sort és ugyanabban a tranzakcióban frissíti a `last_run_at` dátumot. Ennek köszönhetően akár aznapi többszöri, akár párhuzamos futtatás esetén sem keletkezik duplikátum, és a `routes/console.php`-ban napi rendszerességgel (`daily()`) van ütemezve.
+- A `ProcessRecurringTransactions` parancs és a Vercel Cron végpont (`GET /cron/process-recurring`) közös `RecurringTransactionProcessor` szolgáltatáson keresztül minden esedékes rekordot külön `DB::transaction()` blokkon belül, `lockForUpdate()` újraellenőrzéssel dolgoz fel: létrehozza a `Transaction` sort és ugyanabban a tranzakcióban frissíti a `last_run_at` dátumot. Ennek köszönhetően akár aznapi többszöri, akár párhuzamos futtatás esetén sem keletkezik duplikátum, és a `routes/console.php`-ban napi rendszerességgel (`daily()`), valamint a `vercel.json`-ban napi Vercel Cronként is ütemezve van.
+
+---
+
+## Éles telepítés Vercelre (Serverless PHP + Vite)
+
+A projekt elő van készítve Vercel éles telepítéshez (`vercel.json`, `api/index.php`, `.vercelignore`, proxy/HTTPS kezelés, `/tmp` serverless storage és napi Vercel Cron):
+
+1. **Külső adatbázis létrehozása:** Vercel serverless környezetben az SQLite nem perzisztens, ezért használj külső menedzselt PostgreSQL (pl. Neon, Supabase) vagy MySQL (pl. Aiven, TiDB Cloud, PlanetScale) adatbázist.
+2. **Vercel Project Environment Variables beállítása:**
+   - `APP_KEY`: generálj egyet lokálisan (`php artisan key:generate --show`)
+   - `APP_URL`: az éles domain (`https://te-alkalmazasod.vercel.app`)
+   - `DB_CONNECTION` (`pgsql` vagy `mysql`) és `DB_URL` (vagy `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`, valamint szükség esetén `DB_SSLMODE=require` vagy `MYSQL_ATTR_SSL_CA`)
+   - `CRON_SECRET`: erős véletlen token a napi ismétlődő tétel-feldolgozó Vercel Cron hitelesítéséhez (`/cron/process-recurring`)
+3. **Adatbázis migráció (és opcionális demo seed) futtatása** a távoli adatbázisra mutató `.env` mellett:
+   ```bash
+   php artisan migrate --force
+   # opcionálisan demo adatokhoz:
+   php artisan db:seed --force
+   ```
+4. **Deploy:** Csatlakoztasd a repót a Vercelhez (Root Directory: `.`), majd indítsd el a telepítést.
