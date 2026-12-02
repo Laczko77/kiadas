@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\TransactionCsvImportRequest;
 use App\Http\Requests\TransactionRequest;
 use App\Models\Category;
 use App\Models\Transaction;
+use App\Services\TransactionCsvService;
 use App\Services\TransactionQueryService;
 use App\Support\Money;
 use Illuminate\Http\RedirectResponse;
@@ -12,6 +14,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Inertia\Inertia;
 use Inertia\Response;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class TransactionController extends Controller
 {
@@ -88,5 +91,37 @@ class TransactionController extends Controller
         $transaction->delete();
 
         return $this->redirectToTransactions($request, 'success', 'Tranzakció sikeresen törölve.');
+    }
+
+    public function export(
+        Request $request,
+        TransactionQueryService $queryService,
+        TransactionCsvService $csvService,
+    ): StreamedResponse {
+        Gate::authorize('viewAny', Transaction::class);
+
+        $filters = $queryService->sanitizeFilters(
+            $request->only(['date_from', 'date_to', 'category_id', 'type']),
+        );
+
+        return $csvService->streamExport($request->user(), $filters);
+    }
+
+    public function import(
+        TransactionCsvImportRequest $request,
+        TransactionCsvService $csvService,
+    ): RedirectResponse {
+        Gate::authorize('create', Transaction::class);
+
+        $importedCount = $csvService->importFromFile(
+            $request->user(),
+            $request->file('file'),
+        );
+
+        return $this->redirectToTransactions(
+            $request,
+            'success',
+            "Sikeresen importálva {$importedCount} tranzakció.",
+        );
     }
 }

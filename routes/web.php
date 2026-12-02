@@ -12,6 +12,10 @@ Route::get('/', fn () => redirect()->route('dashboard'));
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', DashboardController::class)->name('dashboard');
 
+    Route::get('/transactions/export', [TransactionController::class, 'export'])
+        ->name('transactions.export');
+    Route::post('/transactions/import', [TransactionController::class, 'import'])
+        ->name('transactions.import');
     Route::resource('transactions', TransactionController::class)
         ->only(['index', 'store', 'update', 'destroy']);
 
