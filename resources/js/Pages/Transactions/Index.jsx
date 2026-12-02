@@ -1,4 +1,5 @@
 import CategoryManagerModal from '@/Components/CategoryManagerModal';
+import CsvImportModal from '@/Components/CsvImportModal';
 import Modal from '@/Components/Modal';
 import Pagination from '@/Components/Pagination';
 import TransactionModal from '@/Components/TransactionModal';
@@ -21,7 +22,18 @@ export default function TransactionsIndex({
     const [txModalOpen, setTxModalOpen] = useState(false);
     const [editingTransaction, setEditingTransaction] = useState(null);
     const [categoryModalOpen, setCategoryModalOpen] = useState(false);
+    const [csvImportOpen, setCsvImportOpen] = useState(false);
     const [deletingTransaction, setDeletingTransaction] = useState(null);
+
+    const exportParams = new URLSearchParams(
+        Object.entries(filters)
+            .filter(([, value]) => value !== null && value !== '')
+            .map(([key, value]) => [key, String(value)]),
+    ).toString();
+
+    const exportUrl = exportParams
+        ? `/transactions/export?${exportParams}`
+        : '/transactions/export';
 
     const hasActiveFilters =
         filterForm.date_from !== '' ||
@@ -90,20 +102,17 @@ export default function TransactionsIndex({
                     <div className="flex flex-wrap items-center gap-2.5">
                         <button
                             type="button"
-                            disabled
-                            title="Hamarosan elérhető (EPIC-8)"
-                            className="cursor-not-allowed rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm font-medium text-slate-400"
+                            onClick={() => setCsvImportOpen(true)}
+                            className="cursor-pointer rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
                         >
                             CSV Import
                         </button>
-                        <button
-                            type="button"
-                            disabled
-                            title="Hamarosan elérhető (EPIC-8)"
-                            className="cursor-not-allowed rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm font-medium text-slate-400"
+                        <a
+                            href={exportUrl}
+                            className="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
                         >
                             CSV Export
-                        </button>
+                        </a>
                         <button
                             type="button"
                             onClick={() => setCategoryModalOpen(true)}
@@ -395,6 +404,11 @@ export default function TransactionsIndex({
                 isOpen={categoryModalOpen}
                 onClose={() => setCategoryModalOpen(false)}
                 categories={categories}
+            />
+
+            <CsvImportModal
+                isOpen={csvImportOpen}
+                onClose={() => setCsvImportOpen(false)}
             />
 
             <Modal
