@@ -2,6 +2,9 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "version": 2,
   "framework": null,
+  "regions": [
+    "fra1"
+  ],
   "installCommand": "npm ci",
   "buildCommand": "npm run build",
   "outputDirectory": "public",
@@ -58,7 +61,7 @@
     "LOG_CHANNEL": "stderr",
     "DB_CONNECTION": "pgsql",
     "DB_SSLMODE": "require",
-    "SESSION_DRIVER": "database",
+    "SESSION_DRIVER": "cookie",
     "SESSION_SECURE_COOKIE": "true",
     "CACHE_STORE": "database",
     "QUEUE_CONNECTION": "sync",

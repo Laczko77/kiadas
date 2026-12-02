@@ -151,9 +151,9 @@ class TransactionCsvService
         }
 
         if ($rowErrors !== []) {
-            $visibleErrors = array_slice($rowErrors, 0, 20);
-            if (count($rowErrors) > 20) {
-                $remaining = count($rowErrors) - 20;
+            $visibleErrors = array_slice($rowErrors, 0, 10);
+            if (count($rowErrors) > 10) {
+                $remaining = count($rowErrors) - 10;
                 $visibleErrors[] = "És további {$remaining} hibás sor található a fájlban.";
             }
 
