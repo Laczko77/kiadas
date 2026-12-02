@@ -302,7 +302,7 @@ Ez a dokumentum a [PRD.md](./PRD.md) alapján készült fejlesztési terv és fe
 
 ### EPIC-9: Docker, CI/CD, SQL Optimalizálás Audit és Dokumentáció
 
-- [ ] **BL-25: `Dockerfile` és `docker-compose.yml` összeállítása** (`P0` · `Fázis 2`)
+- [x] **BL-25: `Dockerfile` és `docker-compose.yml` összeállítása** (`P0` · `Fázis 2`)
   * **Előfeltétel:** `BL-01` (véglegesítve minden dependency és asset build után)
   * **Feladat:**
     * Multi-stage `Dockerfile` létrehozása a PRD 7. fejezete alapján: Node stage (`npm ci && npm run build`) a Vite/React/Chart.js assetek lefordításához, majd `php:8.3-apache` (`pdo_mysql`, `zip`, `a2enmod rewrite`, Composer 2, `APACHE_DOCUMENT_ROOT=/var/www/html/public`, jogosultságok) a lefordított `public/build` bemásolásával.
@@ -311,14 +311,14 @@ Ez a dokumentum a [PRD.md](./PRD.md) alapján készült fejlesztési terv és fe
   * **Elfogadási kritérium:**
     * Tiszta környezetben elindul a konténerpár, az alkalmazás elérhető a `http://localhost:8000` címen, és MySQL 8-cal működik.
 
-- [ ] **BL-26: GitHub Actions CI pipeline (`.github/workflows/ci.yml`)** (`P0` · `Fázis 2`)
+- [x] **BL-26: GitHub Actions CI pipeline (`.github/workflows/ci.yml`)** (`P0` · `Fázis 2`)
   * **Előfeltétel:** `BL-01`, `BL-13`, `BL-18`, `BL-21`, `BL-24`
   * **Feladat:**
     * `.github/workflows/ci.yml` létrehozása a PRD 7. fejezete alapján (`push`, `pull_request` trigger, PHP 8.3 `pdo_sqlite`, Node setup + `npm ci && npm run build` a `@vite` manifesthez, `composer install`, `.env` & `key:generate`, `vendor/bin/pint --test`, `php artisan test`).
   * **Elfogadási kritérium:**
     * A `pint --test` és a teljes Pest tesztcsomag hiba nélkül, zölden lefut CI környezetben.
 
-- [ ] **BL-27: MySQL `EXPLAIN` elemzés és lekérdezés-ellenőrzés** (`P1` · `Fázis 2`)
+- [x] **BL-27: MySQL `EXPLAIN` elemzés és lekérdezés-ellenőrzés** (`P1` · `Fázis 2`)
   * **Előfeltétel:** `BL-06`, `BL-11`, `BL-25`
   * **Feladat:**
     * A futó MySQL 8 konténeren `EXPLAIN` / `EXPLAIN ANALYZE` futtatása a havi kategória-összesítő (`WHERE user_id = ? AND date BETWEEN ? AND ? GROUP BY category_id`) és az éves trend lekérdezésen.
@@ -327,7 +327,7 @@ Ez a dokumentum a [PRD.md](./PRD.md) alapján készült fejlesztési terv és fe
   * **Elfogadási kritérium:**
     * Dokumentált `EXPLAIN` eredmény bizonyítja a kompozit index használatát.
 
-- [ ] **BL-28: `README.md` véglegesítése** (`P1` · `Fázis 2`)
+- [x] **BL-28: `README.md` véglegesítése** (`P1` · `Fázis 2`)
   * **Előfeltétel:** `BL-25`, `BL-26`, `BL-27`
   * **Feladat:** A PRD 9. fejezete alapján minden kötelező elem beillesztése a [README.md](./README.md) fájlba:
     1. Egy mondatos leírás + élő demó link (ha van) + GitHub Actions CI badge.
@@ -340,7 +340,7 @@ Ez a dokumentum a [PRD.md](./PRD.md) alapján készült fejlesztési terv és fe
   * **Elfogadási kritérium:**
     * A README minden fenti pontot tartalmaz, külső fejlesztő/interjúztató elsőre el tudja indítani vele a projektet.
 
-- [ ] **BL-29: Végső készre jelentés és Git higiénia** (`P0` · `Fázis 2`)
+- [x] **BL-29: Végső készre jelentés és Git higiénia** (`P0` · `Fázis 2`)
   * **Előfeltétel:** `BL-25` – `BL-28`
   * **Feladat:**
     * Ellenőrizni, hogy nem került jelszó, `.env` vagy privát kulcs a repóba.
@@ -351,9 +351,9 @@ Ez a dokumentum a [PRD.md](./PRD.md) alapján készült fejlesztési terv és fe
 
 ## Készre jelentés ellenőrzőlista (Definition of Done — PRD 9.)
 
-- [ ] `docker compose up` tiszta gépen elindítja az alkalmazást és a MySQL adatbázist.
-- [ ] A CI zöld (`vendor/bin/pint --test` + `php artisan test`), és a badge a `README.md` tetején van.
-- [ ] Van automata teszt az összesítésekre (`BIGINT` pontosság + izoláció), a budget túllépésre és a scheduler idempotenciájára, valamint a CSV import/exportra.
-- [ ] Nincs jelszó vagy kulcs a repóban (`.env.example` van, `.env` nincs commitolva).
-- [ ] Konvencionális commitok következetesen használva.
-- [ ] A seed adattal (`migrate --seed`) azonnal láthatók a Dashboard grafikonok és a költségkeret-figyelmeztetés.
+- [x] `docker compose up` tiszta gépen elindítja az alkalmazást és a MySQL adatbázist.
+- [ ] A CI zöld (`vendor/bin/pint --test` + `php artisan test`), és a badge a `README.md` tetején van. *(Lokálisan mindkettő zöld, a GitHub Actions futás a push után indul el.)*
+- [x] Van automata teszt az összesítésekre (`BIGINT` pontosság + izoláció), a budget túllépésre és a scheduler idempotenciájára, valamint a CSV import/exportra.
+- [x] Nincs jelszó vagy kulcs a repóban (`.env.example` van, `.env` nincs commitolva).
+- [x] Konvencionális commitok következetesen használva.
+- [x] A seed adattal (`migrate --seed`) azonnal láthatók a Dashboard grafikonok és a költségkeret-figyelmeztetés.
