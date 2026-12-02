@@ -3,12 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Enums\TransactionType;
-use App\Models\Transaction;
 use App\Services\BudgetStatusService;
 use App\Services\ExpenseAnalyticsService;
 use App\Support\Money;
 use App\Support\MonthPeriod;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -56,28 +56,43 @@ class DashboardController extends Controller
         $incomeCount = $summaryWithCounts['income_count'];
         $expenseCount = $summaryWithCounts['expense_count'];
 
-        $recentTransactions = Transaction::query()
-            ->forUser($user)
-            ->betweenDates($monthStart, $monthEnd)
-            ->with('category:id,user_id,name,type,color')
-            ->orderByDesc('date')
-            ->orderByDesc('id')
+        $recentTransactions = DB::table('transactions')
+            ->leftJoin('categories', 'categories.id', '=', 'transactions.category_id')
+            ->select([
+                'transactions.id',
+                'transactions.type',
+                'transactions.amount_minor',
+                'transactions.date',
+                'transactions.description',
+                'categories.id as category_id',
+                'categories.name as category_name',
+                'categories.color as category_color',
+            ])
+            ->where('transactions.user_id', $user->id)
+            ->whereBetween('transactions.date', [$monthStart->toDateString(), $monthEnd->toDateString()])
+            ->orderByDesc('transactions.date')
+            ->orderByDesc('transactions.id')
             ->limit(6)
             ->get()
-            ->map(fn (Transaction $transaction): array => [
-                'id' => $transaction->id,
-                'type' => $transaction->type->value,
-                'type_label' => $transaction->type->label(),
-                'amount_minor' => $transaction->amount_minor,
-                'amount_formatted' => Money::formatMinor($transaction->amount_minor),
-                'date' => $transaction->date->toDateString(),
-                'description' => $transaction->description,
-                'category' => $transaction->category ? [
-                    'id' => $transaction->category->id,
-                    'name' => $transaction->category->name,
-                    'color' => $transaction->category->color,
-                ] : null,
-            ])
+            ->map(function (object $row): array {
+                $type = TransactionType::from((string) $row->type);
+                $amountMinor = (int) $row->amount_minor;
+
+                return [
+                    'id' => (int) $row->id,
+                    'type' => $type->value,
+                    'type_label' => $type->label(),
+                    'amount_minor' => $amountMinor,
+                    'amount_formatted' => Money::formatMinor($amountMinor),
+                    'date' => (string) $row->date,
+                    'description' => $row->description !== null ? (string) $row->description : null,
+                    'category' => $row->category_id !== null ? [
+                        'id' => (int) $row->category_id,
+                        'name' => (string) $row->category_name,
+                        'color' => (string) $row->category_color,
+                    ] : null,
+                ];
+            })
             ->all();
 
         return Inertia::render('Dashboard/Index', [
