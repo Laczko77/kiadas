@@ -6,7 +6,9 @@ use App\Enums\TransactionType;
 use App\Http\Requests\BudgetRequest;
 use App\Models\Budget;
 use App\Models\Category;
+use App\Models\RecurringTransaction;
 use App\Services\BudgetStatusService;
+use App\Support\Money;
 use App\Support\MonthPeriod;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -25,15 +27,49 @@ class BudgetController extends Controller
         $budgets = $budgetStatusService->forUserAndMonth($user, $month);
         $budgetSummary = $budgetStatusService->summarize($budgets);
 
-        $expenseCategories = Category::availableFor($user)
-            ->ofType(TransactionType::Expense)
+        $categories = Category::availableFor($user)
+            ->orderBy('type')
             ->orderBy('name')
-            ->get(['id', 'user_id', 'name', 'color'])
+            ->get(['id', 'user_id', 'name', 'type', 'color'])
             ->map(fn (Category $category): array => [
                 'id' => $category->id,
                 'name' => $category->name,
+                'type' => $category->type->value,
                 'color' => $category->color,
                 'is_global' => $category->isGlobal(),
+            ]);
+
+        $expenseCategories = $categories
+            ->where('type', TransactionType::Expense->value)
+            ->values()
+            ->all();
+
+        $recurringTransactions = RecurringTransaction::query()
+            ->forUser($user)
+            ->with('category:id,user_id,name,type,color')
+            ->orderByDesc('is_active')
+            ->orderBy('day_of_month')
+            ->orderBy('description')
+            ->get()
+            ->map(fn (RecurringTransaction $item): array => [
+                'id' => $item->id,
+                'category_id' => $item->category_id,
+                'type' => $item->type->value,
+                'type_label' => $item->type->label(),
+                'amount_minor' => $item->amount_minor,
+                'amount_formatted' => Money::formatMinor($item->amount_minor),
+                'amount_decimal' => Money::minorToDecimal($item->amount_minor),
+                'description' => $item->description,
+                'day_of_month' => $item->day_of_month,
+                'last_run_at' => $item->last_run_at?->toDateString(),
+                'is_active' => $item->is_active,
+                'category' => $item->category ? [
+                    'id' => $item->category->id,
+                    'name' => $item->category->name,
+                    'type' => $item->category->type->value,
+                    'color' => $item->category->color,
+                    'is_global' => $item->category->isGlobal(),
+                ] : null,
             ])
             ->all();
 
@@ -43,6 +79,8 @@ class BudgetController extends Controller
             'budgets' => $budgets->all(),
             'budgetSummary' => $budgetSummary,
             'expenseCategories' => $expenseCategories,
+            'categories' => $categories->all(),
+            'recurringTransactions' => $recurringTransactions,
         ]);
     }
 
