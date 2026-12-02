@@ -1,6 +1,8 @@
 import ThemeToggle from '@/Components/ThemeToggle';
-import { Link, usePage } from '@inertiajs/react';
-import { useState } from 'react';
+import { Link, router, usePage } from '@inertiajs/react';
+import { useEffect, useState } from 'react';
+
+let chunksPreloaded = false;
 
 const navigation = [
     { name: 'Dashboard', href: '/dashboard', prefix: '/dashboard' },
@@ -17,6 +19,48 @@ export default function AuthenticatedLayout({ header, children }) {
     const user = props.auth?.user;
     const flash = props.flash || {};
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+    const [isNavigating, setIsNavigating] = useState(false);
+
+    useEffect(() => {
+        const removeStart = router.on('start', (event) => {
+            if (!event.detail.visit.prefetch) {
+                setIsNavigating(true);
+            }
+        });
+        const removeFinish = router.on('finish', (event) => {
+            if (!event.detail.visit.prefetch) {
+                setIsNavigating(false);
+            }
+        });
+
+        return () => {
+            removeStart();
+            removeFinish();
+        };
+    }, []);
+
+    useEffect(() => {
+        if (chunksPreloaded || typeof window === 'undefined') {
+            return undefined;
+        }
+
+        const preloadPages = () => {
+            chunksPreloaded = true;
+            import('../Pages/Dashboard/Index.jsx');
+            import('../Pages/Transactions/Index.jsx');
+            import('../Pages/Budgets/Index.jsx');
+        };
+
+        if (typeof window.requestIdleCallback === 'function') {
+            const idleId = window.requestIdleCallback(preloadPages, {
+                timeout: 1500,
+            });
+            return () => window.cancelIdleCallback(idleId);
+        }
+
+        const timerId = window.setTimeout(preloadPages, 400);
+        return () => window.clearTimeout(timerId);
+    }, []);
 
     const isActive = (prefix) => url.startsWith(prefix);
 
@@ -28,6 +72,7 @@ export default function AuthenticatedLayout({ header, children }) {
                         <div className="flex items-center gap-8">
                             <Link
                                 href="/dashboard"
+                                prefetch
                                 className="flex items-center gap-2.5 font-bold tracking-tight text-slate-900 dark:text-slate-100"
                             >
                                 <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-600 text-base font-bold text-white shadow-sm">
@@ -43,6 +88,7 @@ export default function AuthenticatedLayout({ header, children }) {
                                         <Link
                                             key={item.href}
                                             href={item.href}
+                                            prefetch
                                             className={`rounded-lg px-3 py-2 text-sm font-medium transition ${
                                                 active
                                                     ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300'
@@ -169,7 +215,12 @@ export default function AuthenticatedLayout({ header, children }) {
                 </header>
             )}
 
-            <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+            <main
+                aria-busy={isNavigating}
+                className={`mx-auto max-w-7xl px-4 py-8 transition-opacity duration-150 sm:px-6 lg:px-8 ${
+                    isNavigating ? 'opacity-65' : 'opacity-100'
+                }`}
+            >
                 {flash.success && (
                     <div className="mb-6 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-950/40 dark:text-emerald-200">
                         {flash.success}

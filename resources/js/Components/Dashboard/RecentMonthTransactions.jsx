@@ -166,12 +166,14 @@ export default function RecentMonthTransactions({
                 <div className="mt-6 flex flex-col gap-2 border-t border-slate-100 pt-4 dark:border-slate-800">
                     <Link
                         href="/transactions"
+                        prefetch
                         className="inline-flex items-center justify-center rounded-xl bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-slate-800 dark:bg-emerald-600 dark:hover:bg-emerald-700"
                     >
                         Tranzakciók kezelése
                     </Link>
                     <Link
                         href="/budgets"
+                        prefetch
                         className="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-slate-600 dark:hover:bg-slate-700"
                     >
                         Költségkeretek & Ismétlődő tételek

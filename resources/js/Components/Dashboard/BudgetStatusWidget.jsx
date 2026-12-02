@@ -23,6 +23,7 @@ export default function BudgetStatusWidget({
                 </div>
                 <Link
                     href={`/budgets?month=${monthMeta.month}`}
+                    prefetch
                     className="inline-flex shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-slate-600 dark:hover:bg-slate-700"
                 >
                     Költségkeret beállítása →
@@ -57,6 +58,7 @@ export default function BudgetStatusWidget({
 
                 <Link
                     href={`/budgets?month=${monthMeta.month}`}
+                    prefetch
                     className="text-xs font-semibold text-emerald-700 transition hover:text-emerald-800 dark:text-emerald-400 dark:hover:text-emerald-300"
                 >
                     Költségkeretek kezelése →
