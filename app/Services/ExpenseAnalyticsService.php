@@ -118,6 +118,7 @@ class ExpenseAnalyticsService
      *     balance_minor: int,
      *     income_formatted: string,
      *     expense_formatted: string,
+     *     balance_formatted: string,
      * }>
      */
     public function yearlyTrend(User|int $user, string $endMonth): Collection
@@ -147,14 +148,16 @@ class ExpenseAnalyticsService
             $monthKey = $startDate->copy()->addMonthsNoOverflow($offset)->format('Y-m');
             $incomeMinor = $indexed[$monthKey][TransactionType::Income->value] ?? 0;
             $expenseMinor = $indexed[$monthKey][TransactionType::Expense->value] ?? 0;
+            $balanceMinor = $incomeMinor - $expenseMinor;
 
             $series->push([
                 'month' => $monthKey,
                 'income_minor' => $incomeMinor,
                 'expense_minor' => $expenseMinor,
-                'balance_minor' => $incomeMinor - $expenseMinor,
+                'balance_minor' => $balanceMinor,
                 'income_formatted' => Money::formatMinor($incomeMinor),
                 'expense_formatted' => Money::formatMinor($expenseMinor),
+                'balance_formatted' => Money::formatMinor($balanceMinor),
             ]);
         }
 
